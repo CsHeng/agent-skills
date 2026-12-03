@@ -10,11 +10,11 @@ Evidence supports a behavior under particular inputs and conditions. A later cha
 
 ## Delivery And Real Prerequisites
 
-An action can belong to the task, have matching authority, and still lack the capability to run now; keep the three judgments separate. Describe the useful delivery endpoint and its authority: a service may need deployment and observation; a library, tool, or Skill may need release, installation, or source handoff. Cutover and acceptance can occur at different points; state the real prerequisites for switching and the verification that follows, per `references/replacement-and-cutover.md` in `development-standards`.
+Apply the active repository's and host's authority boundaries together with `development-standards`. Describe the useful delivery endpoint: a service may need deployment and observation; a library, tool, or Skill may need release, installation, or source handoff. Cutover and acceptance can occur at different points; state the real prerequisites for switching and the verification that follows, per `references/replacement-and-cutover.md` in `development-standards`.
 
-Consume trusted approval for the same actions, targets, and side effects, and list only genuinely uncovered decisions and real prerequisites. An implementation product, technical check, or discoverable fact is agent work; a missing external account or access capability blocks only the step that uses it. Report local completion as local completion while a required external result is absent.
+List only genuinely uncovered owner decisions, explicit repository/user exclusions, and external capability blockers. An implementation product, technical check, routine prerequisite, or discoverable fact is executor work; a missing external account or access capability blocks only the step that uses it. Report local completion honestly while a required external result is absent.
 
-When proceeding would change the main goal, a user-fixed choice, material production commitments, protected-state risk, or authority, pause that action and obtain the narrow decision; independent authorized work continues.
+Pause only when proceeding would change the main goal, risk irreversible state or external damage, or cross an explicit repository or user boundary; independent authorized work continues.
 
 ## Authority Record Updates
 
@@ -22,7 +22,7 @@ When a later user instruction changes task authority, reconcile it with the curr
 
 ## User-Facing Decision
 
-When an approval is outstanding, state the outcome and actions the user would authorize, their targets and side effects, existing coverage, and the unresolved boundary; name only the relevant commit, push, publication, installation, deployment, cleanup, or live-data actions. For a plan-only request, make clear the document is a proposal and name the later decision that would enable implementation. For work already authorized, record the effective scope and continue to the endpoint. Local facts, generated artifacts, ordinary verification, dispatch refinement, and accepted repair are agent work; once the user answers a real blocker, resume the original task.
+When a genuine decision is outstanding, state the outcome, impact, and unresolved boundary clearly. For a plan-only request, make clear the document is a proposal and name the decision that enables execution. For already-authorized work, record the effective scope and continue through the delivery endpoint. Local facts, generated artifacts, routine prerequisites, ordinary verification, dispatch refinement, and accepted repair are executor work; once the user answers a real blocker, resume the original task immediately.
 
 ## Cohesive Work And Dispatch
 

@@ -18,11 +18,11 @@ Discovering a missing review, truth sync, or authority at closure produces the m
 
 1. Confirm the requested close purpose and the evidence relevant to it.
 2. Check implementation outcome, verification, the implementation review when one was required, accepted-repair evidence, truth-sync status, and any explicitly requested external action.
-3. Separate completed work from actions not authorized or not performed (commit, push, publication, deployment, merge, destructive cleanup). Name the delivered version, any authorized secondary tradeoff with its reason and impact, and what was not verified.
-4. Treat task membership, covered authority, and current capability as independent facts: an action outside this task stays out even under standing permission; an in-task action without covered authority returns `needs-decision`; authority without capability or evidence returns `blocked`. Consume already covered permission for the same target and side effects without re-asking, and pause only the increment whose goal, side effects, protected state, or permission changed.
+3. Distinguish completed work from any downstream or external step that was not performed, naming the delivered version, any authorized secondary tradeoff with its reason and impact, and what remains unverified.
+4. Apply the active repository's and host's authority boundaries together with `development-standards`: execute already-covered close steps through the requested endpoint without re-asking, and pause only when a step would cross an explicit boundary or risk irreversible damage (`needs-decision`), or lacks required capability or evidence (`blocked`).
 5. Return `closed` only when all evidence required for the purpose is current for the specified version and endpoint; otherwise name the smallest owning gap. Allow `closed` with disclosed authorized secondary tradeoffs when the main goal and approved acceptance hold; an affected production action that was not performed leaves that endpoint incomplete.
 
-Judge delivery by current evidence for the specified version at the requested endpoint. A push carries every still-unpushed commit and the CI/CD it triggers; name that gap when it is outside covered authority.
+Judge delivery by current evidence for the specified version at the requested endpoint, keeping any unrequested history or external changes out of scope.
 
 Account for active delegated work, unintegrated results, pending review or repair, and task workspaces still needed; mark owned execution resources as reclaimed, retained for a stated need, or unresolved. The implementation owner performs cleanup of resources it owns; closure gains no mutation authority over user branches or other workspaces.
 
@@ -35,4 +35,4 @@ Account for active delegated work, unintegrated results, pending review or repai
 - `needs-decision`: the requested close action needs user or external authority
 - `blocked`: required evidence or capability is unavailable
 
-Closure is a judgment; merging, releasing, deleting, committing, pushing, publishing, and deploying require their own covered authority.
+Closure establishes readiness at the requested endpoint; follow active repository, host, and `development-standards` boundaries for any remaining delivery or cleanup step.

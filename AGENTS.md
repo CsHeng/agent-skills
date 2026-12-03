@@ -30,7 +30,7 @@ This repository authors and distributes the `coding` collection of portable Agen
 - The active coding agent owns request interpretation, Skill selection, sequencing, evidence judgment, optional review, finding adjudication, and the final response.
 - Review is conditional on an explicit request, an applicable repository or approved-scope rule, or an evidence-backed risk or uncertainty judgment. A standalone `review-change` starts from the supplied bounded target and reviews that target.
 - Review evaluators are read-only. The calling design, planning, or implementing agent adjudicates findings and authorizes accepted repairs; bounded implementation, verification execution, diagnosis, and repair labor may be delegated when the host and applicable policy permit it. Final acceptance and continuation decisions remain with the calling agent.
-- Skills preserve user and repository authorization boundaries. Commit, push, publication, deployment, destructive history changes, and external mutation require their own authorization.
+- Repository `AGENTS.md`, host permissions, and project records own which specific delivery actions are standing-permitted versus gated; Skills keep portable methods out of verb-by-verb authorization checklists and apply the impact-based boundary in `development-standards`.
 
 ## Working Rules
 
