@@ -18,13 +18,9 @@ Compatible agent environments may use the Skills independently and implement the
 
 ## Skill Composition
 
-The collection includes semantic capabilities for repository analysis, change design, planning, implementation, review, truth maintenance, and completion judgment. The active agent selects these Skills independently for the task.
+See the [quickstart](docs/quickstart.md#choose-a-skill) to choose a Skill and the [composition contract](docs/architecture/skill-composition.md) for how Skills work together.
 
-The active coding agent selects one primary response owner and any useful overlays. Review is conditional on explicit intent, an applicable repository or approved-scope rule, or evidence-backed risk. A direct review request needs only its supplied bounded target, and review evaluators examine the target read-only.
-
-`skills-routing` is the single entry for unresolved Skill, tool, language, and verification choices, with each method loaded from its own reference only when needed. `simplify` is the explicit entry for a requested cleanup or audit of existing code, comments, tests, lint rules, and documents. Clearly matched tasks enter their owning Skill directly.
-
-[herdr-handoff](skills/herdr-handoff/SKILL.md) and [herdr-delegate](skills/herdr-delegate/SKILL.md) handle an explicit request to hand an established plan to another main session through Herdr. With `herdr-handoff`, the other main, by default the same agent, model, and thinking level as the current one, implements with `implement-change` and owns the work through delivery. With `herdr-delegate`, it returns changes for the current session's `review-implementation` in bounded rounds. Requests such as “Use herdr-delegate with agent=codex to implement this plan” use native Skill discovery. Install Herdr and its external `herdr` Skill separately.
+For explicit cross-session work in Herdr, use [herdr-handoff](skills/herdr-handoff/SKILL.md) to hand over delivery or [herdr-delegate](skills/herdr-delegate/SKILL.md) to have the other main return changes for review. For example: “Use herdr-delegate with agent=codex to implement this plan.” These Skills require Herdr and the separately installed `herdr` Skill.
 
 ## Maintain And Check
 
@@ -53,9 +49,7 @@ An explicit nonempty caller `TMPDIR` takes precedence over global mise defaults;
 
 ## Local Use
 
-Use `npx skills` to install from this checkout or the remote repository; see the [quickstart](docs/quickstart.md) for installation, explicit refresh, and removal. Installed Skills are independent copies: an explicitly authorized install or refresh updates global behavior. Agent-specific links may point to the installed copy; keep the active development checkout separate from global discovery.
-
-Keep one active discovery path per tool and public ID. Optional Claude and Codex plugins use their managed installed copies and their own explicit update lifecycle. The repository's `install.sh` and `install-codex.sh` are plugin-registration helpers; `npx skills` provides general Skill-copy installation.
+Use the [quickstart](docs/quickstart.md) to install, refresh, or remove Skills with `npx skills`. The [install contract](docs/architecture/install-surface.md) covers independent copies, discovery paths, and optional Claude and Codex plugins.
 
 ## Acknowledgements
 
