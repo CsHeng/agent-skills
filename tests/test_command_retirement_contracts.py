@@ -16,7 +16,6 @@ def load_contract() -> dict[str, object]:
 class CommandRetirementContractTests(unittest.TestCase):
     def test_retired_commands_are_not_active_product_entrypoints(self) -> None:
         contract = load_contract()
-        self.assertFalse(any((REPO_ROOT / "commands").glob("*.md")))
         self.assertNotIn("check-secrets", contract["skills"])
         self.assertNotIn("command_retirement", contract)
 

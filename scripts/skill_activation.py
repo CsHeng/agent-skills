@@ -7,13 +7,6 @@ import re
 from pathlib import Path
 from typing import Any
 
-VALID_ACTIVATION_MODES = {
-    "native",
-    "conditional",
-    "composition",
-    "explicit",
-    "baseline",
-}
 VALID_DEFAULT_ROLES = {"primary", "overlay", "evaluator"}
 EXPECTED_CODEX_POLICY = {
     "native": True,
@@ -31,27 +24,6 @@ def activation_modes(contract: dict[str, Any]) -> dict[str, dict[str, Any]]:
     return {
         str(mode): entry for mode, entry in modes.items() if isinstance(entry, dict)
     }
-
-
-def codex_allows_implicit(contract: dict[str, Any], mode: str) -> bool:
-    entry = activation_modes(contract).get(mode)
-    if entry is None:
-        raise ValueError(f"unknown activation mode: {mode}")
-    value = entry.get("codex_allow_implicit_invocation")
-    if not isinstance(value, bool):
-        raise ValueError(
-            f"activation mode {mode} lacks codex_allow_implicit_invocation"
-        )
-    return value
-
-
-def derived_implicit_invocation(
-    contract: dict[str, Any], entry: dict[str, Any]
-) -> bool:
-    mode = entry.get("activation_mode")
-    if not isinstance(mode, str):
-        raise ValueError("skill entry lacks activation_mode")
-    return codex_allows_implicit(contract, mode)
 
 
 def codex_invocation_policy(text: str) -> bool | None:
@@ -101,13 +73,13 @@ def validate_activation_contract(
 ) -> list[str]:
     errors: list[str] = []
     modes = activation_modes(contract)
-    missing_modes = sorted(VALID_ACTIVATION_MODES - set(modes))
-    extra_modes = sorted(set(modes) - VALID_ACTIVATION_MODES)
+    missing_modes = sorted(EXPECTED_CODEX_POLICY.keys() - modes.keys())
+    extra_modes = sorted(modes.keys() - EXPECTED_CODEX_POLICY.keys())
     if missing_modes:
         errors.append("activation_modes missing: " + ", ".join(missing_modes))
     if extra_modes:
         errors.append("activation_modes unsupported: " + ", ".join(extra_modes))
-    for mode in sorted(VALID_ACTIVATION_MODES & set(modes)):
+    for mode in sorted(EXPECTED_CODEX_POLICY.keys() & modes.keys()):
         configured = modes[mode].get("codex_allow_implicit_invocation")
         expected = EXPECTED_CODEX_POLICY[mode]
         if configured is not expected:
@@ -132,7 +104,7 @@ def validate_activation_contract(
             )
         if mode is None:
             errors.append(f"{skill_name}: missing activation_mode")
-        elif not isinstance(mode, str) or mode not in VALID_ACTIVATION_MODES:
+        elif not isinstance(mode, str) or mode not in EXPECTED_CODEX_POLICY:
             errors.append(f"{skill_name}: invalid activation_mode: {mode}")
         if role is None:
             errors.append(f"{skill_name}: missing default_role")
@@ -165,7 +137,7 @@ def validate_activation_contract(
             metadata_text = metadata_path.read_text(encoding="utf-8")
         except OSError:
             metadata_text = ""
-        if not isinstance(mode, str) or mode not in VALID_ACTIVATION_MODES:
+        if not isinstance(mode, str) or mode not in EXPECTED_CODEX_POLICY:
             continue
         expected = EXPECTED_CODEX_POLICY[mode]
         if codex_invocation_policy(metadata_text) is not expected:

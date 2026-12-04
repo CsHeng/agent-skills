@@ -81,11 +81,11 @@ def validate_semantic_contracts(
                 )
             else:
                 adjacency[skill_name].add(target)
-        if entry.get("category") == "review-component" and requirements:
-            errors.append(
-                f"{skill_name}: review-component evaluators cannot invoke semantic dependencies"
-            )
         if entry.get("category") == "review-component":
+            if requirements:
+                errors.append(
+                    f"{skill_name}: review-component evaluators cannot invoke semantic dependencies"
+                )
             if entry.get("may_spawn_agent", False):
                 errors.append(
                     f"{skill_name}: review-component evaluators cannot delegate; may_spawn_agent must be false"
@@ -131,7 +131,9 @@ def canonical_skill_dirs() -> set[str]:
     return result
 
 
-def validate_semantic_only_surface(repo_root: Path = REPO_ROOT) -> list[str]:
+def validate_semantic_only_surface(
+    skills: dict[str, Any], repo_root: Path = REPO_ROOT
+) -> list[str]:
     """Reject executable workflow surfaces and stale maintained product truth."""
     errors: list[str] = []
     removed_paths = (
@@ -145,8 +147,6 @@ def validate_semantic_only_surface(repo_root: Path = REPO_ROOT) -> list[str]:
         if (repo_root / relative).exists():
             errors.append(f"retired executable workflow surface remains: {relative}")
 
-    with (repo_root / "contracts" / "skills.toml").open("rb") as handle:
-        skills = tomllib.load(handle)["skills"]
     for skill_id, entry in skills.items():
         if not isinstance(entry, dict) or entry.get("category") not in {
             "workflow",
@@ -544,16 +544,15 @@ def validate() -> list[str]:
             + ", ".join(non_flat_entries)
         )
 
-    runtime_dirs = sorted(
+    runtime_paths = sorted(
         path.relative_to(REPO_ROOT).as_posix()
-        for path in (REPO_ROOT / "skills").glob("*/scripts/harness")
-        if path.is_dir()
+        for path in skill_root.glob("*/scripts/harness")
     )
-    if runtime_dirs:
-        errors.append("skill-local harness bundles remain: " + ", ".join(runtime_dirs))
+    if runtime_paths:
+        errors.append("skill-local harness bundles remain: " + ", ".join(runtime_paths))
 
     errors.extend(validate_activation_contract(contract, REPO_ROOT, check_sources=True))
-    errors.extend(validate_semantic_only_surface())
+    errors.extend(validate_semantic_only_surface(skills))
     errors.extend(validate_routing_contracts(skills))
     errors.extend(validate_semantic_contracts(contract))
     errors.extend(validate_selection_probes(skills))

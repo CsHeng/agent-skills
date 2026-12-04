@@ -15,7 +15,6 @@ export PYTHONDONTWRITEBYTECODE=1
 export UV_PROJECT_ENVIRONMENT="${cache_root}/uv-projects/agent-skills-${checkout_key}"
 export PYTEST_CACHE_DIR="${cache_root}/pytest/agent-skills-${checkout_key}"
 export RUFF_CACHE_DIR="${RUFF_CACHE_DIR:-${cache_root}/ruff}"
-# Pytest does not read PYTEST_CACHE_DIR itself. Cover direct `uv run pytest`
-# while preserving other caller options and quoting paths with spaces.
+# Pytest does not read PYTEST_CACHE_DIR itself.
 printf -v pytest_cache_option '%q' "cache_dir=$PYTEST_CACHE_DIR"
 export PYTEST_ADDOPTS="${PYTEST_ADDOPTS:-} -o $pytest_cache_option"

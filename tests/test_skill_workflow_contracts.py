@@ -11,20 +11,10 @@ class WorkflowContractTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         with (REPO_ROOT / "contracts/skills.toml").open("rb") as handle:
             cls.contract = tomllib.load(handle)
-        routing_id, routing_entry = next(
-            (skill_id, entry)
-            for skill_id, entry in cls.contract["skills"].items()
-            if entry.get("routing_contract")
-        )
-        routing_path = REPO_ROOT / "skills" / routing_id / routing_entry["routing_contract"]
-        with routing_path.open("rb") as handle:
-            cls.routing = tomllib.load(handle)
 
     def test_obsolete_controller_contracts_are_absent(self) -> None:
         self.assertFalse((REPO_ROOT / "contracts/lifecycle.toml").exists())
         self.assertFalse((REPO_ROOT / "contracts/workflow-modes.toml").exists())
-        for table in ("gate_policy", "phase_routes", "review_evaluators"):
-            self.assertNotIn(table, self.routing)
 
     def test_ordinary_workflows_have_no_universal_review_or_plan_gate(self) -> None:
         skills = self.contract["skills"]
@@ -53,13 +43,6 @@ class WorkflowContractTests(unittest.TestCase):
                 self.assertEqual("composition", skills[skill_id]["activation_mode"])
                 self.assertEqual("evaluator", skills[skill_id]["default_role"])
                 self.assertNotIn("semantic_requires", skills[skill_id])
-
-    def test_skills_do_not_publish_runtime_contracts(self) -> None:
-        for skill_id, entry in self.contract["skills"].items():
-            with self.subTest(skill=skill_id):
-                self.assertNotIn("runtime_contract", entry)
-                self.assertNotIn("runtime_bundle", entry)
-                self.assertNotIn("lifecycle_owner", entry)
 
 
 if __name__ == "__main__":

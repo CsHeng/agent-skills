@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Render reader-facing decision maps; does not run agents or validate policy semantics.
 set -euo pipefail
 
 if [[ $# -ne 0 ]]; then

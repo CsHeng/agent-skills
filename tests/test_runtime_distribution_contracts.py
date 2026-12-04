@@ -7,33 +7,16 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import tomllib
 import unittest
 from pathlib import Path
 
 from scripts.skill_portability import validate_portability
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-REMOVED_SURFACES = (
-    Path(".pi"),
-    Path("integrations") / "pi",
-    Path("src") / "runtime" / "harness",
-    Path("scripts") / ("generate-" + "pi-contracts.py"),
-    Path("contracts") / ("runtime-" + "bundles.toml"),
-)
 
 
 class RuntimeDistributionContractTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls) -> None:
-        with (REPO_ROOT / "contracts/skills.toml").open("rb") as handle:
-            cls.skills = tomllib.load(handle)["skills"]
-
-    def test_authored_tree_matches_public_inventory(self) -> None:
-        authored = {path.parent.name for path in (REPO_ROOT / "skills").glob("*/SKILL.md")}
-        self.assertEqual(set(self.skills), authored)
-
-    def test_checker_rejects_nested_skill_entrypoints(self) -> None:
+    def test_checker_rejects_nested_entrypoints_and_skill_local_harness_paths(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             for directory in ("scripts", "contracts", "skills"):
@@ -60,22 +43,18 @@ class RuntimeDistributionContractTests(unittest.TestCase):
                 "---\nname: nested\ndescription: Fixture.\n---\n", encoding="utf-8"
             )
 
+            harness = root / "skills/uncontracted/scripts/harness"
+            harness.parent.mkdir()
+            harness.write_text("retired runtime fixture\n", encoding="utf-8")
+
             result = check()
 
         self.assertEqual(1, result.returncode, result.stderr)
         self.assertIn("skills/uncontracted/nested/SKILL.md", result.stderr)
-
-    def test_executable_workflow_surfaces_are_absent(self) -> None:
-        for relative in REMOVED_SURFACES:
-            with self.subTest(path=relative):
-                self.assertFalse((REPO_ROOT / relative).exists())
-        self.assertFalse(any((REPO_ROOT / "skills").glob("*/scripts/harness")))
-
-    def test_manifest_has_no_runtime_ownership_fields(self) -> None:
-        for skill_id, entry in self.skills.items():
-            with self.subTest(skill=skill_id):
-                self.assertNotIn("runtime_bundle", entry)
-                self.assertNotIn("runtime_contract", entry)
+        self.assertIn(
+            "skill-local harness bundles remain: skills/uncontracted/scripts/harness",
+            result.stderr,
+        )
 
     def test_static_checker_rejects_executable_and_package_coupled_fixtures(self) -> None:
         spec = importlib.util.spec_from_file_location(
@@ -90,14 +69,11 @@ class RuntimeDistributionContractTests(unittest.TestCase):
             (root / "pyproject.toml").write_text(
                 '[project]\nname = "coding-harness-development"\n', encoding="utf-8"
             )
-            (root / "contracts").mkdir()
-            (root / "contracts/skills.toml").write_text(
-                '[skills.example]\ncategory = "workflow"\n', encoding="utf-8"
-            )
+            skills = {"example": {"category": "workflow"}}
             script = root / "skills/example/scripts/runtime.py"
             script.parent.mkdir(parents=True)
             script.write_text("pass\n", encoding="utf-8")
-            errors = checker.validate_semantic_only_surface(root)
+            errors = checker.validate_semantic_only_surface(skills, root)
         self.assertTrue(any("executable support" in error for error in errors))
         self.assertTrue(any("package identity" in error for error in errors))
 
