@@ -241,17 +241,17 @@ owner = "implement-change"
 instead_of = ["herdr-handoff", "herdr-delegate"]
 
 [[clusters.handoffs]]
-when = "Hand a plan to another main session through Herdr that finishes it on its own, without returning for review."
+when = "At the user's explicit request, hand a plan to another main session through Herdr App/Core that owns delivery and stays alive after the current main ends."
 owner = "herdr-handoff"
 instead_of = ["herdr-delegate"]
 
 [[clusters.handoffs]]
-when = "Hand a plan to another main session through Herdr and review its returned result in rounds from the current main."
+when = "At the user's explicit request, hand a plan to another main session through Herdr App/Core and review its returned result in rounds from the current main."
 owner = "herdr-delegate"
 instead_of = ["herdr-handoff"]
 
 [[clusters.handoffs]]
-when = "Inspect or control Herdr panes, tabs, workspaces, or commands without an implementation handoff."
+when = "Inspect or control Herdr App windows or Core terminals without an implementation handoff; the separately installed herdr-core Skill owns the tool operations."
 owner = "none"
 instead_of = ["herdr-handoff", "herdr-delegate"]
 

@@ -154,7 +154,7 @@ may_spawn_agent = false
 
 [skills.herdr-handoff]
 category = "tool"
-activation_mode = "native"
+activation_mode = "explicit"
 default_role = "primary"
 may_mutate_repo = true
 may_spawn_agent = true
@@ -163,7 +163,7 @@ semantic_requires = ["implement-change"]
 
 [skills.herdr-delegate]
 category = "tool"
-activation_mode = "native"
+activation_mode = "explicit"
 default_role = "primary"
 may_mutate_repo = true
 may_spawn_agent = true

@@ -20,7 +20,7 @@ Compatible agent environments may use the Skills independently and implement the
 
 See the [quickstart](docs/quickstart.md#choose-a-skill) to choose a Skill and the [composition contract](docs/architecture/skill-composition.md) for how Skills work together.
 
-For explicit cross-session work in Herdr, use [herdr-handoff](skills/herdr-handoff/SKILL.md) to hand over delivery or [herdr-delegate](skills/herdr-delegate/SKILL.md) to have the other main return changes for review. For example: “Use herdr-delegate with agent=codex to implement this plan.” These Skills require Herdr and the separately installed `herdr` Skill.
+For explicit cross-session work in Herdr App/Core, use [herdr-handoff](skills/herdr-handoff/SKILL.md) to hand over delivery or [herdr-delegate](skills/herdr-delegate/SKILL.md) to have the other main return changes for review. For example: “Use herdr-delegate with agent=codex to implement this plan.” These Skills require Herdr App/Core and the separately installed official `herdr-core` Skill; each main retains its native subagent tools and routing.
 
 ## Maintain And Check
 
