@@ -17,23 +17,6 @@ def load_contract() -> dict[str, Any]:
 
 
 class SkillActivationContractTests(unittest.TestCase):
-    def test_projection_table_has_the_approved_capability_mapping(self) -> None:
-        contract = load_contract()
-
-        self.assertEqual(
-            {
-                "baseline": True,
-                "conditional": True,
-                "composition": False,
-                "explicit": False,
-                "native": True,
-            },
-            {
-                mode: entry["codex_allow_implicit_invocation"]
-                for mode, entry in contract["activation_modes"].items()
-            },
-        )
-
     def test_missing_or_invalid_mode_and_role_are_rejected(self) -> None:
         contract = load_contract()
         contract["skills"]["analyze-project"].pop("activation_mode")

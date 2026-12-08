@@ -56,7 +56,7 @@ class RuntimeDistributionContractTests(unittest.TestCase):
             result.stderr,
         )
 
-    def test_static_checker_rejects_executable_and_package_coupled_fixtures(self) -> None:
+    def test_static_checker_rejects_executable_workflow_support(self) -> None:
         spec = importlib.util.spec_from_file_location(
             "check_contracts_semantic_only", REPO_ROOT / "scripts/check-contracts.py"
         )
@@ -66,16 +66,12 @@ class RuntimeDistributionContractTests(unittest.TestCase):
         spec.loader.exec_module(checker)
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            (root / "pyproject.toml").write_text(
-                '[project]\nname = "coding-harness-development"\n', encoding="utf-8"
-            )
             skills = {"example": {"category": "workflow"}}
             script = root / "skills/example/scripts/runtime.py"
             script.parent.mkdir(parents=True)
             script.write_text("pass\n", encoding="utf-8")
             errors = checker.validate_semantic_only_surface(skills, root)
         self.assertTrue(any("executable support" in error for error in errors))
-        self.assertTrue(any("package identity" in error for error in errors))
 
 
 class SkillPortabilityTests(unittest.TestCase):

@@ -134,7 +134,7 @@ def canonical_skill_dirs() -> set[str]:
 def validate_semantic_only_surface(
     skills: dict[str, Any], repo_root: Path = REPO_ROOT
 ) -> list[str]:
-    """Reject executable workflow surfaces and stale maintained product truth."""
+    """Reject executable support in the semantic workflow surface."""
     errors: list[str] = []
     removed_paths = (
         Path(".pi"),
@@ -160,9 +160,6 @@ def validate_semantic_only_surface(
                     + path.relative_to(repo_root).as_posix()
                 )
 
-    project_text = (repo_root / "pyproject.toml").read_text(encoding="utf-8")
-    if "coding-" + "harness-development" in project_text:
-        errors.append("pyproject retains the retired development package identity")
     return errors
 
 

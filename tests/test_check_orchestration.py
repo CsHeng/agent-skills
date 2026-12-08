@@ -72,7 +72,6 @@ class CheckOrchestrationTests(unittest.TestCase):
             "CHECK_PYTHON": str(fake_bin / "python3"),
             "CHECK_UV": str(fake_bin / "uv"),
             "RENDER_DIAGRAMS_PLANTUML": str(fake_bin / "plantuml"),
-            "STANDALONE_CHECK_ACTIVE": "0",
         }
         if extra_env:
             env.update(extra_env)

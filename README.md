@@ -33,7 +33,7 @@ mise exec -- python3 scripts/check-install-surface.py
 
 Run focused tests for changed executable behavior. Regenerate diagrams with their owned renderer when their sources or rendering change. Batch related edits before repeating checks and reuse still-applicable results after repair.
 
-For broad product impact or explicit delivery acceptance, use `mise run check` (or the independent `bash scripts/check.sh`). The main agent coordinates full and integration checks; delegated workers normally provide local feedback. For a repository-only acceptance run from a disposable copy:
+For broad product impact or explicit delivery acceptance, use `mise run check` (or the independent `bash scripts/check.sh`). The main agent coordinates full and integration checks; delegated workers normally provide local feedback. Pytest covers the standalone runner's copy, isolation, cleanup, and failure handling with local fixtures. Run the separate acceptance entrypoint when disposable-checkout independence needs proof; ordinary pytest does not recursively rerun the product checks:
 
 ```bash
 python3 scripts/run-standalone-check.py

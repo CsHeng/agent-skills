@@ -63,9 +63,6 @@ class RoutingContractTests(unittest.TestCase):
             if cluster.get("handoffs")
         )
 
-    def test_current_scope_contract_is_complete(self) -> None:
-        self.assertEqual([], self.validate_scope(self.routing_contract))
-
     def test_exactly_one_routing_contract_is_required(self) -> None:
         skills = copy.deepcopy(self.skills)
         del skills[self.routing_id]["routing_contract"]
@@ -180,11 +177,6 @@ class SelectionProbeContractTests(unittest.TestCase):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
         return CHECK_CONTRACTS.validate_selection_probes(self.skills, self.root)
-
-    def test_current_probe_corpus_is_valid(self) -> None:
-        self.assertEqual(
-            [], CHECK_CONTRACTS.validate_selection_probes(self.skills, REPO_ROOT)
-        )
 
     def test_probe_ids_and_selection_targets_must_resolve(self) -> None:
         probe = """

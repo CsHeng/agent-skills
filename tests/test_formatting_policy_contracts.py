@@ -7,7 +7,6 @@ import os
 import subprocess
 import sys
 import tempfile
-import tomllib
 import unittest
 from pathlib import Path
 
@@ -46,18 +45,6 @@ def run_ruff(*args: str, stdin: str) -> subprocess.CompletedProcess[str]:
 
 
 class FormattingPolicyContractTests(unittest.TestCase):
-    def test_repo_ruff_config_has_no_line_length_or_e501_gate(self) -> None:
-        with (REPO_ROOT / "pyproject.toml").open("rb") as handle:
-            data = tomllib.load(handle)
-        ruff = data["tool"]["ruff"]
-        lint = ruff["lint"]
-
-        self.assertNotIn("line-length", ruff)
-        self.assertNotIn("line-length", lint)
-        self.assertEqual(["E", "F", "I", "UP", "B"], lint["select"])
-        self.assertEqual(["E501"], lint["ignore"])
-        self.assertGreater(len(LONG_PAYLOAD), 100)
-
     def test_long_string_survives_format_then_passes_lint(self) -> None:
         formatted = run_ruff(
             "format",

@@ -10,7 +10,6 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = REPO_ROOT / "scripts/render-diagrams.sh"
 SOURCE = REPO_ROOT / "docs/architecture/diagrams/skill-composition.puml"
-GENERATED = REPO_ROOT / "docs/architecture/generated/skill-composition.svg"
 
 
 def resolve_plantuml() -> str | None:
@@ -62,7 +61,7 @@ class RenderDiagramsTests(unittest.TestCase):
             env=merged,
         )
 
-    def test_generation_uses_explicit_plantuml_handoff(self) -> None:
+    def test_generation_handoff_produces_fresh_output_and_check_is_non_mutating(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             diagram_dir = root / "docs/architecture/diagrams"
@@ -87,11 +86,17 @@ class RenderDiagramsTests(unittest.TestCase):
             self.assertTrue(text.startswith("<svg"))
             self.assertIn("plantuml", text.lower())
 
-    def test_check_mode_is_non_mutating_when_fresh(self) -> None:
-        before = GENERATED.read_bytes()
-        result = self.run_script("--check")
-        self.assertEqual(0, result.returncode, result.stderr)
-        self.assertEqual(before, GENERATED.read_bytes())
+            before = svg.read_bytes()
+            checked = subprocess.run(
+                ["bash", str(scripts_dir / "render-diagrams.sh"), "--check"],
+                cwd=root,
+                check=False,
+                capture_output=True,
+                text=True,
+                env=self.plantuml_env,
+            )
+            self.assertEqual(0, checked.returncode, checked.stderr)
+            self.assertEqual(before, svg.read_bytes())
 
     def test_check_mode_detects_stale_output(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
