@@ -45,9 +45,10 @@ flowchart TD
 | 2. Tests and fixtures | Layer 1: which required behavior does this check protect? | Break the behavior it guards and observe which checks fail; a shared failure marks a duplicate only when both checks exercise the same boundary | `testing-strategy` for suite cuts, assertions, and shared fixtures |
 | 3. Code and configuration | Layer 1 and actual consumers; layer 2 verifies the removal | Bounded ablation below | `development-standards` for necessity and reuse |
 | 4. Lint rules and gates | The boundary the rule names | Introduce the violation it targets and observe whether another check already reports it | Quality Gates in `development-standards` |
-| 5. Source comments and explanatory documents | Layer 3 for restatement or staleness; layer 1 for a reason that already has an owner | No execution signal exists: identify the reader, the decision the text supports, and any tool that consumes it | [Source Comments](references/source-comments.md); `organize-docs` for documents |
+| 5. Source comments, explanatory documents, and the wording of agent instructions | Layer 3 for restatement or staleness; layer 1 for intent and rationale | Identify the reader, the decision the text supports, and any tool that consumes it | [Source Comments](references/source-comments.md); `organize-docs` for documents |
 
 - A lower layer shows what exists; the layer above decides whether it stays. Documents sit in two layers: those that state intent belong to layer 1, and those that restate the implementation belong to layer 5.
+- When the choice to reword, move, or remove an agent instruction depends on an unresolved question about required behavior, use `references/agent-skill-evaluation.md` in `testing-strategy` to compare the current and proposed guidance against the same user requirements and authorization boundaries.
 - Cut by responsibility. When a layer 3 responsibility goes, the tests, lint exceptions, comments, and documents that exist only for it go in the same cut.
 - Keep a witness until what it witnesses is judged: a test stays while the code it verifies is under judgment, and a comment that holds the only stated reason for a choice stays until that reason has an owner.
 
