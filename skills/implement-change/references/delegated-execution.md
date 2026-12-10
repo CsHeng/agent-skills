@@ -23,7 +23,7 @@ Carry enough information for an executor without the original conversation to un
 - the slice's result and relationship to the parent objective, including which outcomes are main goals or necessary conditions and which are authorized best-effort secondary work;
 - protected behavior, acceptance, non-goals, important rationale, authorized tradeoff boundaries, relevant environment facts, and local choices left to the executor;
 - accessible evidence and input version, repository ownership, initial write regions, explicit forbidden boundaries, and actual host capability constraints;
-- actual tools, execution environment, shared-resource and isolation boundaries, useful local checks, any explicitly assigned broader check, and when to return a decision or blocker;
+- actual tools, execution environment, shared-resource and isolation boundaries, useful local checks, any explicitly assigned broader check, any caller-supplied time or resource limits with speed-versus-thoroughness priority, and when to return a decision or blocker;
 - when the host supports peer messaging or a shared workspace, the peers and what each owns (files and shared resources when writing together), and which matters go directly to a peer or back to the assigner.
 
 The brief carries authority and discretion; production permission, scope, and best-effort status come from the approved brief and trusted authority. Glue around specified technology and in-brief secondary adaptation stay with the executor. The child generates execution products within its slice.
@@ -46,7 +46,7 @@ The worker implements its slice with necessary local feedback: relevant unit tes
 
 The main agent coordinates integration, cutover, and broader verification for the combined change; workers execute those only when assigned. A source-only worker returns usable capability and explicit gaps; the main agent owns deployment qualification. Retain product guards only for actual input, authority, or safety boundaries; report live authority and evidence gaps to the assigner. The main agent judges whether each gap blocks cutover or can be checked afterward, reusing applicable local evidence.
 
-Return the result, checks actually performed and their outcomes, known problems, unverified parts, and authorized secondary tradeoffs. Before relying on a fact a delegated investigator returned for a decision, the main agent spot-checks it against its source. Judge acceptance from evidence that covers the delivered version. Later changes can invalidate only part of the evidence; reuse the applicable part and verify affected combinations and missing acceptance.
+Return the result, checks actually performed and their outcomes, known problems, unverified parts, and authorized secondary tradeoffs. Spot-check a delegated investigator's claim against its source when it governs a decision-critical boundary—authority, irreversible operations, architecture choices, or conflicting or unsourced claims; reuse ordinary, traceable findings whose underlying version still holds. Judge acceptance from evidence that covers the delivered version. Later changes can invalidate only part of the evidence; reuse the applicable part and verify affected combinations and missing acceptance.
 
 ## Isolated Workspaces
 

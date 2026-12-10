@@ -1,43 +1,28 @@
-# Phase-Boundary Decision Tree
+# Context Transfer Guidance
 
-Choose how to carry context from one completed coding phase into the next without turning session mechanics into another lifecycle authority.
+Choose how to carry context across work boundaries from actual context state, next-step needs, active executors, and host capability while keeping lifecycle authority with the active workflow.
 
-## Entry Condition
+## When To Choose A Context Operation
 
-Apply this tree only at a completed phase boundary, after one coherent analysis, design, planning, implementation, verification, or review phase has reached its owning stop state. Mid-phase, continue the current work unless a separately authorized and independently scoped delegation can proceed without losing the active reasoning thread. Continue same-task follow-up, in-scope repair, or reuse of a still-valid executor within the current phase.
+Evaluate context transfer whenever context pressure, a completed phase, a cross-host handoff, or an independent delegation slice warrants it. A completed analysis, design, planning, implementation, verification, or review phase is a natural checkpoint alongside mid-phase pressure. Same-task repair, follow-up, and reuse of a still-valid executor normally continue in place while context remains viable.
 
-Evaluate the branches in order and take the first applicable branch.
+## Context Options By Actual State
 
-## Ordered Branches
+Select the option that fits current state and host capabilities:
 
-### PB1 - Continue
-
-Continue in the current context when the next phase needs the present conversation as a primary source and the session remains viable. This preserves decisions, rejected alternatives, and causal reasoning without converting them into a summary.
-
-### PB2 - Discard Irrelevant Context
-
-Start the next phase without carrying the current context when the completed phase is irrelevant to what follows and its durable results already live in repository-owned truth. Preserve context that still owns an unresolved decision, verification state, or recovery boundary.
-
-### PB3 - Portable Handoff
-
-Create a portable handoff when context must travel to another harness, repository, directory, colleague, or separately resumed side task. Portability is the reason for this branch.
-
-### PB4 - Policy-Permitted Delegation
-
-Delegate a tightly scoped task only when the selected skill or approved execution policy permits delegation and the task can complete without redefining scope, authority, topology, or oracles. The selected skill or approved execution policy owns authority for delegation, parallel execution, writable shared checkouts, and recursive delegation.
-
-### PB5 - Compact Fallback
-
-Compact the relevant context when it must remain available, continuing in the current context is no longer viable, and none of the earlier branches applies. Compact is the fallback because it replaces the primary conversation with a lossy secondary source.
+- **Continue in place:** Keep the current session when upcoming work relies on decisions, rejected alternatives, or causal reasoning from this conversation and context remains viable.
+- **Start fresh:** Begin clean when prior work is irrelevant to the next task and durable results already live in repository truth, recording any unresolved decision, verification state, or recovery boundary first.
+- **Portable handoff:** Create a compact handoff when context must move across harnesses, repositories, directories, colleagues, or separately resumed side tasks.
+- **Policy-permitted delegation:** Delegate a bounded slice when the active skill or approved execution policy permits it and the slice can finish within the existing scope, authority, and oracles (`implement-change/references/delegated-execution.md` owns delegation slicing and authority).
+- **Compact as fallback:** Compact relevant context when it must stay available, continuing in place is unviable, and starting fresh or handing off fits poorly. Compaction replaces primary history with a lossy secondary source.
 
 ## Payload Ownership
 
-When PB3 or PB5 applies, use the compact payload priority in `memory-boundary.md` for payload priority. Keep architecture decisions, modified files, verification state, open gates, and tool-output rules in that payload.
+When handing off or compacting, follow the payload priority in `memory-boundary.md`: preserve the user's objective, effective approvals, modified files, verification state, active executors, and open boundaries.
 
 ## Boundaries
 
-- Express each branch semantically; the host decides how to continue, reset, hand off, delegate, or compact.
-- Use observed context pressure and next-phase needs to choose the branch.
-- Keep lifecycle transitions with their workflow owners. This tree selects a context operation only.
-- Keep the PB1–PB5 order through compaction, a missing handle, and task-state recovery.
-- After compaction, continue the current phase and select context operations at a completed phase boundary.
+- Express each choice semantically; the host decides how to continue, reset, hand off, delegate, or compact.
+- Keep lifecycle transitions with their workflow owners; this guide selects a context operation only.
+- Retain current context while it remains viable or while unresolved decisions still lack durable owners.
+- After compaction or recovery, reconcile live state under `memory-boundary.md` and resume the active work directly.

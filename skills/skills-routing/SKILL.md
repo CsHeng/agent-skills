@@ -18,7 +18,7 @@ A workflow may read a method reference directly without reselecting its primary 
 | Which language fits new persisted code or an authorized migration? | [Language Selection](references/language-selection.md). |
 | Which ad hoc CLI or command composition fits a non-trivial task? | [Tool Selection](references/tool-selection.md); nested interpreters and mutation safety in [Ad Hoc Command Composition](references/adhoc-command-composition.md). |
 | What executable evidence would establish the required outcome? | [Oracle Selection](references/oracle-selection.md). |
-| How should recalled facts, compaction, or a handoff preserve the current task? | [Memory And Recovery](references/memory-boundary.md); [Phase Boundaries](references/phase-boundary-decision-tree.md) when choosing context transfer after a completed phase. |
+| How should recalled facts, compaction, or a handoff preserve the current task? | [Memory And Recovery](references/memory-boundary.md); [Context Transfer](references/phase-boundary-decision-tree.md) when choosing whether to continue, reset, hand off, delegate, or compact context. |
 | Does an ambiguity need clarification, or how does an explicit preference apply? | `references/goal-alignment.md` in `design-change`. |
 
 ## Keep The Current Owner And Authority

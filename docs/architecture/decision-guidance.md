@@ -14,10 +14,10 @@ The decision-tree methods are references under `skills-routing`, except simplifi
 | [Choose an ad hoc tool](#tool-selection) | [skills/skills-routing/references/tool-selection.md](../../skills/skills-routing/references/tool-selection.md) | Routine bounded commands run directly. Counting, previewing, and tool discovery are conditional aids, not a mandatory three-step ceremony. |
 | [Select only the missing evidence](#oracle-selection) | [skills/skills-routing/references/oracle-selection.md](../../skills/skills-routing/references/oracle-selection.md), [skills/testing-strategy/SKILL.md](../../skills/testing-strategy/SKILL.md) | Start from the claim and the missing failure evidence. Choose an adequate small check before adding models, fault injection, or a new fixture framework. |
 | [Simplify a responsibility, not just its implementation](#simplification) | [skills/simplify/SKILL.md](../../skills/simplify/SKILL.md), [skills/development-standards/SKILL.md](../../skills/development-standards/SKILL.md) | Necessity precedes implementation quality. A targeted experiment is an option for uncertainty, not a required ablation stage. A cleanup request authorizes the supported removals; an audit request stays read-only. |
-| [Context transfer at a completed phase](#phase-boundary) | [skills/skills-routing/references/phase-boundary-decision-tree.md](../../skills/skills-routing/references/phase-boundary-decision-tree.md) | Preserves the existing PB1-PB5 order. Same-task repair and compaction are not new completed phases; an unavailable branch does not grant a new capability. |
+| [Context transfer by actual state](#phase-boundary) | [skills/skills-routing/references/phase-boundary-decision-tree.md](../../skills/skills-routing/references/phase-boundary-decision-tree.md) | Selects continue, fresh start, portable handoff, policy-permitted delegation, or compaction by context pressure, next-step needs, active executors, and host capability rather than a fixed phase-end order. |
 | [Operational diagnosis and proportionate recovery](#operational-recovery) | [skills/runtime-diagnosis/SKILL.md](../../skills/runtime-diagnosis/SKILL.md), [skills/testing-strategy/SKILL.md](../../skills/testing-strategy/SKILL.md) | Investigate the observed mismatch rather than every infrastructure axis. Protect actual data, access and shared resources; remote/deploy wording alone does not schedule a restore drill. |
 | [Select the smallest sufficient architecture](#architecture-selection) | [skills/architecture-patterns/SKILL.md](../../skills/architecture-patterns/SKILL.md), [skills/design-change/SKILL.md](../../skills/design-change/SKILL.md) | Compare reuse, a local solution, and warranted structural investment by current commitments and total cost, including delayed feedback. A missing hard requirement is not permission to ship less. |
-| [Review the route to the outcome](#review-and-progress) | [skills/review-plan/SKILL.md](../../skills/review-plan/SKILL.md), [skills/plan-change/SKILL.md](../../skills/plan-change/SKILL.md), [skills/design-change/SKILL.md](../../skills/design-change/SKILL.md) | Includes unnecessary preparation in review judgment without creating another review stage. Parent adjudication, required acceptance and actual authority remain distinct. |
+| [Review the route to the outcome](#review-and-progress) | [skills/review-change/references/plan.md](../../skills/review-change/references/plan.md), [skills/plan-change/SKILL.md](../../skills/plan-change/SKILL.md), [skills/design-change/SKILL.md](../../skills/design-change/SKILL.md) | Includes unnecessary preparation in review judgment without creating another review stage. Parent adjudication, required acceptance and actual authority remain distinct. |
 
 ## Skill Entry
 
@@ -69,9 +69,9 @@ Simplify a responsibility, not just its implementation
 
 ## Phase Boundary
 
-Context transfer at a completed phase
+Context transfer by actual state
 
-![Context transfer at a completed phase](generated/decisions/phase-boundary.svg)
+![Context transfer by actual state](generated/decisions/phase-boundary.svg)
 
 [Editable DOT source](diagrams/decisions/phase-boundary.dot)
 
