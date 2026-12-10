@@ -54,18 +54,8 @@ class InstallTargetContractTests(unittest.TestCase):
             (codex_source / ".codex-plugin/plugin.json").read_text(encoding="utf-8")
         )
         self.assertEqual(REPO_ROOT / "skills", (codex_source / codex_plugin["skills"]).resolve(strict=True))
-        commands = [
-            hook["command"]
-            for event in claude_plugin["hooks"]["PostToolUse"]
-            for hook in event["hooks"]
-            if hook["type"] == "command"
-        ]
-        self.assertTrue(commands, "Claude PostToolUse needs an executable hook")
-        prefix = "${CLAUDE_PLUGIN_ROOT}/"
+        self.assertNotIn("hooks", claude_plugin, "Claude plugin should not push per-edit PostToolUse checks")
         entrypoints = [REPO_ROOT / "install.sh", REPO_ROOT / "install-codex.sh"]
-        for command in commands:
-            self.assertTrue(command.startswith(prefix), command)
-            entrypoints.append(claude_source / command.removeprefix(prefix))
         for entrypoint in entrypoints:
             self.assertTrue(entrypoint.is_file(), entrypoint)
             self.assertTrue(os.access(entrypoint, os.X_OK), entrypoint)

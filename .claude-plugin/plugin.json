@@ -9,18 +9,5 @@
   "homepage": "https://github.com/CsHeng/agent-skills",
   "repository": "https://github.com/CsHeng/agent-skills",
   "license": "MIT",
-  "keywords": ["coding", "guidelines", "standards", "development"],
-  "hooks": {
-    "PostToolUse": [
-      {
-        "matcher": "Edit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/post-edit-check.sh"
-          }
-        ]
-      }
-    ]
-  }
+  "keywords": ["coding", "guidelines", "standards", "development"]
 }
