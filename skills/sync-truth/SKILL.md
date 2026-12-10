@@ -1,6 +1,6 @@
 ---
 name: sync-truth
-description: "Update stable project docs and durable operational facts to match already verified behavior, together with the user-fixed intent and rationale that explain it, when the user asks or an approved change includes it. Not for restructuring documentation ownership, layout, or search boundaries, which belongs to organize-docs, or for read-only explanation, which belongs to analyze-project."
+description: "Update stable project docs and durable facts to match verified behavior and user-fixed intent when requested or part of an approved change. Restructuring docs ownership or layout belongs to organize-docs; read-only explanation belongs to analyze-project."
 ---
 
 # Sync Truth

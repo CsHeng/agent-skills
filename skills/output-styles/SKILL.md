@@ -1,6 +1,6 @@
 ---
 name: output-styles
-description: "Shared method for replies to the user: answer-first layered structure, short active sentences with the user's own terms, verbatim identifiers and decision-relevant qualifiers, separate work and verification state, and the medium (prose, table, text diagram, artifact) the explanation needs. Compose after selecting the primary skill; files and artifacts keep their own conventions."
+description: "Baseline overlay for user replies: answer-first layered structure, short active sentences in the user's terms, verbatim identifiers and qualifiers, separate work and verification state, and fitting medium. Composes after the primary skill; files keep their own conventions."
 ---
 
 # Output Styles

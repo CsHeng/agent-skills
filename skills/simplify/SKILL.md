@@ -1,6 +1,6 @@
 ---
 name: simplify
-description: "Explicitly selected cleanup of a project or one named surface: remove the code, comments, tests, lint rules, and documents that no required outcome, consumer, or maintainer decision depends on, and verify what remains; also a requested read-only simplification audit or a refactor-versus-replace reassessment. Use only when the user names it or asks for this cleanup or audit; ordinary cleanup inside a task stays with implement-change, and judging a supplied diff belongs to review-change."
+description: "Use only when the user names simplify or asks for a cleanup, simplification audit, or refactor-versus-replace reassessment of existing code, comments, tests, lint rules, or docs. Ordinary task cleanup stays with implement-change; judging a supplied diff belongs to review-change."
 ---
 
 # Simplify
@@ -45,7 +45,7 @@ flowchart TD
 | 2. Tests and fixtures | Layer 1: which required behavior does this check protect? | Break the behavior it guards and observe which checks fail; a shared failure marks a duplicate only when both checks exercise the same boundary | `testing-strategy` for suite cuts, assertions, and shared fixtures |
 | 3. Code and configuration | Layer 1 and actual consumers; layer 2 verifies the removal | Bounded ablation below | `development-standards` for necessity and reuse |
 | 4. Lint rules and gates | The boundary the rule names | Introduce the violation it targets and observe whether another check already reports it | Quality Gates in `development-standards` |
-| 5. Source comments, explanatory documents, and the wording of agent instructions | Layer 3 for restatement or staleness; layer 1 for intent and rationale | Identify the reader, the decision the text supports, and any tool that consumes it | [Source Comments](references/source-comments.md); `organize-docs` for documents |
+| 5. Source comments, explanatory documents, and the wording of agent instructions | Layer 3 for restatement or staleness; layer 1 for intent and rationale; current model capability for obsolete workarounds | Identify the reader, the decision the text supports, any tool that consumes it, and whether it is a stale model patch, cross-file duplicate, rigid step script for judgment work, ownership/scope conflict, or bloated catalog description | [Source Comments](references/source-comments.md); `organize-docs` for documents; `skill-authoring` for Skill prose and discovery |
 
 - A lower layer shows what exists; the layer above decides whether it stays. Documents sit in two layers: those that state intent belong to layer 1, and those that restate the implementation belong to layer 5.
 - When the choice to reword, move, or remove an agent instruction depends on an unresolved question about required behavior, use `references/agent-skill-evaluation.md` in `testing-strategy` to compare the current and proposed guidance against the same user requirements and authorization boundaries.
@@ -69,7 +69,17 @@ Each answered question and each inferred record enlarges what the next run can d
 
 ## Bounded Ablation When Value Is Unclear
 
-Separate a concept from its representations: preserve required behavior when removing a duplicate document or generated form, and assess user value independently of helper reachability. For a read-only request, rely on existing evidence and name any experiment that would resolve remaining uncertainty. Under a cleanup request, when a candidate's value is uncertain: (1) state what user outcome or failure prevention the mechanism contributes and observe current behavior; (2) temporarily remove or bypass one coherent responsibility in a local reversible candidate using existing tests or simple commands; (3) compare required outcomes and relevant failures (and the same workload under comparable conditions when performance motivates the change); (4) keep the responsibility or choose a smaller implementation when a required result regresses, and reassess a changed incidental representation or a test of the removed mechanism against actual requirements; (5) remove temporary switches and scaffolding once their task purpose ends. Ablation supports a bounded causal conclusion under the exercised conditions; inspect rare failure modes, external clients, and trust boundaries when relevant, and obtain separate authority for destructive or production experiments. An obvious duplicated paragraph or redundant branch needs no experiment.
+Separate a concept from its representations: preserve required behavior when removing a duplicate document or generated form, and assess user value independently of helper reachability. For a read-only request, rely on existing evidence and name any experiment that would resolve remaining uncertainty. An obvious duplicated paragraph or redundant branch needs no experiment.
+
+Under a cleanup request, when a candidate's value is uncertain:
+
+1. State what user outcome or failure prevention the mechanism contributes and observe current behavior.
+2. Temporarily remove or bypass one coherent responsibility in a local reversible candidate using existing tests or simple commands.
+3. Compare required outcomes and relevant failures (and the same workload under comparable conditions when performance motivates the change).
+4. Keep the responsibility or choose a smaller implementation when a required result regresses, and reassess an incidental representation or test of the removed mechanism against actual requirements.
+5. Remove temporary switches and scaffolding once their task purpose ends.
+
+Ablation supports a bounded causal conclusion under the exercised conditions; inspect rare failure modes, external clients, and trust boundaries when relevant, and obtain separate authority for destructive or production experiments.
 
 ## Report
 

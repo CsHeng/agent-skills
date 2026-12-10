@@ -1,6 +1,6 @@
 ---
 name: skill-miner
-description: "Explicitly selected mining of Codex/Claude/Grok/Pi sessions, memory files, and project context docs for repeated failures, workflow patterns, concrete skill improvement candidates, and memory cleanup candidates after durable repo truth extraction. Use only when the user names it or asks to mine history or memory; current-repository analysis belongs to analyze-project."
+description: "Use only when the user names skill-miner or asks to mine Codex/Claude/Grok/Pi sessions, memory files, and project context docs for repeated failures, workflow patterns, Skill candidates, and memory cleanup. Current-repository analysis belongs to analyze-project."
 ---
 
 # Skill Miner
@@ -20,14 +20,15 @@ Read [Parser Modes](references/parser-modes.md) for source locations when scope 
 1. Confirm the requested scope: current repo, named repo, or all local Codex/Claude/Grok/Pi history.
 2. Run the bundled parser for structured signals from large JSONL files.
 3. Separate evidence into:
-   - command failures and tool errors
+   - command failures, tool errors, and environment or harness defects (missing tools, broken credentials, silent tool failures)
    - interrupted, compacted, or rolled-back turns
    - user corrections and scope rejections
    - approval-gate mistakes
    - memory-recorded failure patterns
    - project docs that are large, duplicated, or workflow-heavy enough to mine
-4. Classify each recurring candidate, naming its source evidence, as:
-   - update an existing generic skill, or add a new one, when the pattern recurs across repositories or task types
+4. Filter out one-session stumbles (the recency trap) and check whether shallow reasoning or missed edge cases are better addressed by adjusting host `effort`, model routing, or fixing an environment/harness defect before proposing a new prose rule. Classify each recurring candidate, naming its source evidence, as:
+   - fix an environment, tool, or harness defect directly when the failure came from broken tooling, credentials, or silent errors rather than missing Skill guidance
+   - update an existing generic skill, remove an obsolete workaround, or add a new skill when the pattern recurs across repositories or task types
    - add or update a repo-local skill when the pattern depends on repository topology, runtime inventory, local hostnames, or domain-specific operational truth
    - add or update scoped repo docs or code truth for stable operational facts
    - mark extracted memory for cleanup

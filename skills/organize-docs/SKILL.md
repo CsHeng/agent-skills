@@ -1,6 +1,6 @@
 ---
 name: organize-docs
-description: "Use for docs organization: README/AGENTS ownership, one-way legacy CLAUDE.md cleanup into AGENTS.md, stable truth roots, docs layout, docs/.ignore, stage artifacts, canonical terminology, search boundaries, and clear Markdown and diagrams written in their intended form. Recording already verified behavior without restructuring belongs to sync-truth."
+description: "Restructure documentation ownership, README/AGENTS and legacy CLAUDE.md cleanup, stable truth roots, docs layout, search boundaries, and Markdown/diagram form. Recording verified behavior without restructuring belongs to sync-truth."
 ---
 
 # Organize Docs

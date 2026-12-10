@@ -1,6 +1,6 @@
 ---
 name: powershell-guidelines
-description: "Apply PowerShell 7 policy as a conditional overlay when writing or reviewing PowerShell scripts, modules, and manifests: pwsh, PSScriptAnalyzer, strict mode, approved verbs, and cross-platform scripting. Code that must stay compatible with Windows PowerShell 5.1 gets no overlay from this policy, which also does not authorize upgrading it."
+description: "Conditional PowerShell 7 overlay for pwsh scripts, modules, and manifests covering strict mode, approved verbs, PSScriptAnalyzer, and cross-platform behavior. Code bound to Windows PowerShell 5.1 stays outside this policy."
 ---
 
 # PowerShell Guidelines

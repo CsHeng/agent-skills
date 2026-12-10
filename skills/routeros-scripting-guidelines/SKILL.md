@@ -1,6 +1,6 @@
 ---
 name: routeros-scripting-guidelines
-description: "Apply RouterOS v7 scripting language guidance when writing, reviewing, or diagnosing persisted .rsc files, script repository sources, scheduler, Netwatch, PPP or DHCP event bodies, imports, error handling, permissions, or external I/O. Use as a conditional language overlay; the primary workflow retains repository ownership and live-device authority."
+description: "Conditional RouterOS v7 scripting overlay for persisted .rsc sources, event bodies, imports, error handling, permissions, and external I/O. The primary workflow retains repository ownership and live-device authority."
 ---
 
 # RouterOS Scripting Guidelines

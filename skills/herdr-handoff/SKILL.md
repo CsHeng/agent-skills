@@ -1,6 +1,6 @@
 ---
 name: herdr-handoff
-description: "Use only when the user asks to hand an established plan to another main coding agent through Herdr App/Core, with a named or inherited agent, model, and thinking level, which then owns the work through delivery. Returning the result to the current main for review rounds belongs to herdr-delegate; plain window or terminal control belongs to herdr-core."
+description: "Use only when the user asks to hand an established plan to another main coding agent through Herdr App/Core to finish through delivery. Returning work for review rounds belongs to herdr-delegate; plain window or terminal control belongs to herdr-core."
 ---
 
 # Herdr Handoff

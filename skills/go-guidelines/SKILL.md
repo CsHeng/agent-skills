@@ -1,6 +1,6 @@
 ---
 name: go-guidelines
-description: "Apply Go-specific policy to existing or approved Go modules, CLI tools, API services, tests, and reviews: module hygiene, standard toolchain checks, explicit errors and context, purpose-specific architecture, and delivery. Use as a language overlay; language selection belongs to `skills-routing` and lifecycle control belongs to the primary workflow."
+description: "Conditional Go overlay for existing or approved Go modules, services, CLI tools, tests, and reviews covering module hygiene, standard checks, errors, context, and layout. Language selection belongs to skills-routing."
 ---
 
 # Go Guidelines

@@ -1,6 +1,6 @@
 ---
 name: skill-authoring
-description: "Create, revise, split, merge, or retire an Agent Skill's discovery surface and admission boundaries: description, scope contract against neighboring Skills, reference layout, and activation metadata, with a discovery-layer self-review; also review a set of descriptions as text for overlap and selection blind spots. Not for changing only a Skill's domain method, which is ordinary implementation, or for measured selection or behavior experiments, which use testing-strategy."
+description: "Create, revise, split, merge, or retire a Skill's discovery surface, descriptions, scope contracts, reference layout, and activation metadata, or audit descriptions for overlap. Editing only domain method belongs to implement-change; behavioral measurement belongs to testing-strategy."
 ---
 
 # Skill Authoring

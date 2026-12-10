@@ -1,6 +1,6 @@
 ---
 name: api-contract-strategy
-description: "Analyze and design API contract authoring, ownership, compatibility gates, provider conformance, consumer adapters, OpenAPI/Arazzo workflows, generated code and documentation, client lifecycle, and incremental legacy adoption. Use for HTTP providers with web, mobile, firmware, or multi-repository consumers when contract drift, duplicated DTOs, oversized OpenAPI files, manual API docs, Swagger annotations, CDC/Pact, Redocly/Respect, GUI collections, workflow tooling, or client generation decisions need clear boundaries."
+description: "Design HTTP API contract authoring, ownership, compatibility gates, conformance, client lifecycle, and legacy adoption when multi-consumer contract drift, OpenAPI structure, or generated docs and clients need boundaries. Ordinary edits under a fixed contract belong to implement-change."
 ---
 
 # API Contract Strategy
