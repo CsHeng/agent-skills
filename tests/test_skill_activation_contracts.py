@@ -95,7 +95,15 @@ policy:
 
     def test_missing_authored_codex_policy_is_rejected(self) -> None:
         contract = load_contract()
-        contract["skills"] = {"fixture": contract["skills"]["review-design"]}
+        contract["skills"] = {
+            "fixture": {
+                "category": "workflow",
+                "activation_mode": "composition",
+                "default_role": "primary",
+                "may_mutate_repo": False,
+                "may_spawn_agent": False,
+            }
+        }
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             skill = root / "skills/fixture"

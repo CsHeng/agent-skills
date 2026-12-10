@@ -68,16 +68,15 @@ class SemanticSkillContractTests(unittest.TestCase):
             [], self.checker.validate_semantic_contracts(contract, REPO_ROOT)
         )
 
-    def test_review_evaluators_are_not_mandatory_dependencies(self) -> None:
-        contract = load_contract()
-        required = contract["skills"]["review-change"].get("semantic_requires", [])
-        self.assertTrue(
-            {"review-design", "review-plan", "review-implementation"}.isdisjoint(required)
-        )
-
     def test_review_component_evaluators_cannot_delegate(self) -> None:
         contract = copy.deepcopy(load_contract())
-        contract["skills"]["review-design"]["may_spawn_agent"] = True
+        contract["skills"]["synthetic-evaluator"] = {
+            "category": "review-component",
+            "activation_mode": "composition",
+            "default_role": "evaluator",
+            "may_mutate_repo": False,
+            "may_spawn_agent": True,
+        }
 
         errors = self.checker.validate_semantic_contracts(contract, REPO_ROOT)
 
@@ -85,7 +84,13 @@ class SemanticSkillContractTests(unittest.TestCase):
 
     def test_review_component_evaluators_stay_read_only(self) -> None:
         contract = copy.deepcopy(load_contract())
-        contract["skills"]["review-plan"]["may_mutate_repo"] = True
+        contract["skills"]["synthetic-evaluator"] = {
+            "category": "review-component",
+            "activation_mode": "composition",
+            "default_role": "evaluator",
+            "may_mutate_repo": True,
+            "may_spawn_agent": False,
+        }
 
         errors = self.checker.validate_semantic_contracts(contract, REPO_ROOT)
 

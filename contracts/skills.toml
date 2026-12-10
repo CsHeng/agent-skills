@@ -168,7 +168,7 @@ default_role = "primary"
 may_mutate_repo = true
 may_spawn_agent = true
 requires_explicit_user_request = true
-semantic_requires = ["herdr-handoff", "implement-change", "review-implementation"]
+semantic_requires = ["herdr-handoff", "implement-change", "review-change"]
 
 [skills.development-standards]
 category = "policy"
@@ -247,24 +247,3 @@ default_role = "primary"
 may_mutate_repo = true
 may_spawn_agent = false
 requires_explicit_user_request = true
-
-[skills.review-implementation]
-category = "review-component"
-activation_mode = "composition"
-default_role = "evaluator"
-may_mutate_repo = false
-may_spawn_agent = false
-
-[skills.review-design]
-category = "review-component"
-activation_mode = "composition"
-default_role = "evaluator"
-may_mutate_repo = false
-may_spawn_agent = false
-
-[skills.review-plan]
-category = "review-component"
-activation_mode = "composition"
-default_role = "evaluator"
-may_mutate_repo = false
-may_spawn_agent = false

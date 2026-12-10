@@ -36,13 +36,15 @@ class WorkflowContractTests(unittest.TestCase):
                 self.assertTrue(skills[skill_id]["requires_explicit_user_request"])
                 self.assertNotIn("requires_approved_plan", skills[skill_id])
 
-    def test_review_evaluators_are_optional_composition_capabilities(self) -> None:
+    def test_review_targets_are_references_inside_review_change(self) -> None:
         skills = self.contract["skills"]
-        for skill_id in ("review-design", "review-plan", "review-implementation"):
-            with self.subTest(skill=skill_id):
-                self.assertEqual("composition", skills[skill_id]["activation_mode"])
-                self.assertEqual("evaluator", skills[skill_id]["default_role"])
-                self.assertNotIn("semantic_requires", skills[skill_id])
+        for retired_id in ("review-design", "review-plan", "review-implementation"):
+            self.assertNotIn(retired_id, skills)
+            self.assertFalse((REPO_ROOT / "skills" / retired_id).exists())
+        for target in ("design", "plan", "implementation"):
+            self.assertTrue(
+                (REPO_ROOT / "skills/review-change/references" / f"{target}.md").is_file()
+            )
 
 
 if __name__ == "__main__":

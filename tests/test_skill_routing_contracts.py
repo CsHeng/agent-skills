@@ -87,13 +87,21 @@ class RoutingContractTests(unittest.TestCase):
         self.assertTrue(any("retired table: support_routes" in error for error in errors))
 
     def test_cluster_ids_questions_and_members_are_structural(self) -> None:
+        skills = copy.deepcopy(self.skills)
+        skills["synthetic-evaluator"] = {
+            "category": "review-component",
+            "activation_mode": "composition",
+            "default_role": "evaluator",
+            "may_mutate_repo": False,
+            "may_spawn_agent": False,
+        }
         routing = copy.deepcopy(self.routing_contract)
         duplicate = copy.deepcopy(routing["clusters"][0])
         duplicate["question"] = " "
-        duplicate["members"] = ["missing", "none", "review-design"]
+        duplicate["members"] = ["missing", "none", "synthetic-evaluator"]
         routing["clusters"].append(duplicate)
 
-        errors = self.validate_scope(routing)
+        errors = CHECK_CONTRACTS.validate_scope_contract(skills, routing, REPO_ROOT)
 
         self.assertTrue(any("duplicate cluster id" in error for error in errors))
         self.assertTrue(any("non-empty question" in error for error in errors))
@@ -140,11 +148,21 @@ class RoutingContractTests(unittest.TestCase):
         self.assertEqual([], self.validate_scope(routing))
 
     def test_replaced_candidates_may_include_none_and_evaluators(self) -> None:
+        skills = copy.deepcopy(self.skills)
+        skills["synthetic-evaluator"] = {
+            "category": "review-component",
+            "activation_mode": "composition",
+            "default_role": "evaluator",
+            "may_mutate_repo": False,
+            "may_spawn_agent": False,
+        }
         routing = copy.deepcopy(self.routing_contract)
         handoff = self.first_handoff(routing)
-        handoff["instead_of"] = [*handoff["instead_of"], "none", "review-implementation"]
+        handoff["instead_of"] = [*handoff["instead_of"], "none", "synthetic-evaluator"]
 
-        self.assertEqual([], self.validate_scope(routing))
+        self.assertEqual(
+            [], CHECK_CONTRACTS.validate_scope_contract(skills, routing, REPO_ROOT)
+        )
 
     def test_uncovered_selectable_skill_is_rejected(self) -> None:
         routing = copy.deepcopy(self.routing_contract)
@@ -179,12 +197,19 @@ class SelectionProbeContractTests(unittest.TestCase):
         return CHECK_CONTRACTS.validate_selection_probes(self.skills, self.root)
 
     def test_probe_ids_and_selection_targets_must_resolve(self) -> None:
+        self.skills["synthetic-evaluator"] = {
+            "category": "review-component",
+            "activation_mode": "composition",
+            "default_role": "evaluator",
+            "may_mutate_repo": False,
+            "may_spawn_agent": False,
+        }
         probe = """
 [[probes]]
 id = "same-id"
 request = "Request."
 primary = "missing"
-overlays = ["review-plan"]
+overlays = ["synthetic-evaluator"]
 counterexample = "Counterexample."
 counterexample_primary = "none"
 """
