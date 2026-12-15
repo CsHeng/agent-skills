@@ -17,11 +17,11 @@ Read-only project explanation goes to `analyze-project`, implementation review t
 
 ## Workflow
 
-1. Identify the smallest stable truth roots affected by verified behavior, separating long-lived truth from stage artifacts, generated output, and historical notes.
-2. Start from the verified change evidence and update the stable facts that current implementation and verification support; keep stage artifacts as history.
-3. Promote the durable intent behind that behavior to the same stable owner: the outcomes, preferences, and rationale the user fixed, and any rejected alternative that remains tempting, stated so a later change can tell when it is reopening a settled choice. Take it from the design's marked durable intent or, when no design exists, from the user's own statements in the conversation, and keep it distinct from agent-chosen means. A choice that binds several components or products becomes a decision record through `organize-docs`.
+1. For a direct request, take the user’s stated decisions from the conversation and verify behavior against the project. When `implement-change` calls, reuse its verified results and approved scope. Distinguish intended, implemented, and deployed behavior in either case.
+2. Find the owner of each changed fact and rewrite the affected passage in place. Search for the previous rule and its effects in current guidance and still-open work, including plans outside default search. Replace superseded instructions and acceptance criteria within scope; preserve surviving conditions, approval limits, and dated evidence.
+3. Promote the durable intent behind that behavior to the same stable owner: the outcomes, preferences, and rationale the user fixed, and any rejected alternative that remains tempting, stated so a later change can tell when it is reopening a settled choice. Use the applicable user decisions and approved design, keeping intent distinct from agent-chosen means. A choice that binds several components or products becomes a decision record through `organize-docs`.
 4. Compose `organize-docs` when ownership, truth roots, search boundaries, stage placement, canonical terminology, or prose structure need adjustment, or when stable decision truth is created, promoted, superseded, compacted, or retired.
-5. Verify links, commands, generated references, terminology, and repository documentation checks, then state the updated truth, its evidence, and any remaining mismatch.
+5. Check whether a reader following any affected current entrypoint could still act on the old rule. Resolve remaining conflicts within scope and report any outside it. Verify affected links, commands, generated references, terminology, and repository checks; state the result and evidence.
 
 ## Rules
 
