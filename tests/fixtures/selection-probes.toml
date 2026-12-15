@@ -111,25 +111,18 @@ counterexample = "Implement this fix and use a native subagent for the independe
 counterexample_primary = "implement-change"
 
 [[probes]]
-id = "codex-session-merge"
-request = "Merge sessions from an old CODEX_HOME backup into my current Codex home."
-primary = "none"
-counterexample = "Mine my past agent sessions for repeated workflow failures to improve Skills."
-counterexample_primary = "skill-miner"
-
-[[probes]]
 id = "compaction-handoff"
 request = "We are about to compact; what must the handoff keep?"
 primary = "skills-routing:memory-boundary"
-counterexample = "Explicitly run skill-miner over my Codex sessions and memory files."
-counterexample_primary = "skill-miner"
+counterexample = "Merge sessions from an old CODEX_HOME backup into my current Codex home."
+counterexample_primary = "none"
 
 [[probes]]
 id = "agents-content-to-skills"
 request = "Find workflow content in this repository's AGENTS.md that should move into Skills."
 primary = "analyze-project"
-counterexample = "Use skill-miner to find workflows I repeat across past sessions."
-counterexample_primary = "skill-miner"
+counterexample = "What instructions and approvals should I preserve when handing off the current task?"
+counterexample_primary = "skills-routing:memory-boundary"
 
 [[probes]]
 id = "skill-description-tuning"
@@ -246,14 +239,6 @@ primary = "implement-change"
 counterexample = "Fix the Rime Lua filter that reorders candidates."
 counterexample_primary = "implement-change"
 counterexample_overlays = ["lua-guidelines"]
-
-[[probes]]
-id = "routeros-script-versus-network-design"
-request = "Write a RouterOS scheduler script that rotates logs."
-primary = "implement-change"
-overlays = ["routeros-scripting-guidelines"]
-counterexample = "Design the VLAN layout for the home network."
-counterexample_primary = "design-change"
 
 [[probes]]
 id = "audit-log-events"

@@ -182,7 +182,7 @@ instead_of = ["skills-routing:tool-selection"]
 
 [[clusters]]
 id = "implementation-policy"
-members = ["development-standards", "go-guidelines", "python-guidelines", "shell-guidelines", "lua-guidelines", "powershell-guidelines", "routeros-scripting-guidelines"]
+members = ["development-standards", "go-guidelines", "python-guidelines", "shell-guidelines", "lua-guidelines", "powershell-guidelines"]
 question = "Does the cross-language baseline suffice, or which existing or already selected language and file type adds its own conventions?"
 
 [[clusters.handoffs]]
@@ -209,16 +209,6 @@ instead_of = ["shell-guidelines"]
 when = "Edit Rime schema or dictionary YAML that contains no Lua code."
 owner = "implement-change"
 instead_of = ["lua-guidelines"]
-
-[[clusters.handoffs]]
-when = "Diagnose a live RouterOS device failure without script source or event-body work."
-owner = "runtime-diagnosis"
-instead_of = ["routeros-scripting-guidelines"]
-
-[[clusters.handoffs]]
-when = "Design RouterOS network policy or VLAN layout."
-owner = "design-change"
-instead_of = ["runtime-diagnosis", "routeros-scripting-guidelines"]
 
 [[clusters]]
 id = "git-and-handoff"
@@ -267,23 +257,23 @@ instead_of = ["none", "close-change"]
 
 [[clusters]]
 id = "session-and-history"
-members = ["skills-routing:memory-boundary", "skill-miner"]
-question = "Is the request about the current task's handoff, compaction, or recovery boundary, or an explicitly selected mining pass over past sessions and memory files?"
+members = ["skills-routing:memory-boundary", "analyze-project"]
+question = "Does the request concern continuity of the current task or the contents of the repository?"
 
 [[clusters.handoffs]]
-when = "Mine past sessions or memory files for reusable Skill improvements or cleanup candidates."
-owner = "skill-miner"
-instead_of = ["skills-routing:memory-boundary"]
+when = "Choose what to preserve for handoff, compaction, or recovery of the current task."
+owner = "skills-routing:memory-boundary"
+instead_of = ["analyze-project"]
 
 [[clusters.handoffs]]
-when = "Analyze current repository files without explicitly selecting skill-miner."
+when = "Inspect the repository's current agent instructions for workflow guidance."
 owner = "analyze-project"
-instead_of = ["skill-miner"]
+instead_of = ["skills-routing:memory-boundary"]
 
 [[clusters.handoffs]]
 when = "Recover or merge persisted Codex session files across homes."
 owner = "none"
-instead_of = ["skill-miner", "skills-routing:memory-boundary"]
+instead_of = ["skills-routing:memory-boundary"]
 
 [[clusters]]
 id = "skill-authoring"
