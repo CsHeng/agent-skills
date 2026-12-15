@@ -19,7 +19,7 @@ Ask of a proposed constraint: if a capable implementer chose a different reasona
 
 Build a thin real path from a relevant input to the required user-visible result, with only the setup and safeguards that this next step depends on. Run delivery prerequisites before delivery. Protection goes before the operation that threatens protected state. When preparation grows while useful behavior and material uncertainty remain unchanged, simplify, defer, or remove that branch and return to the business path.
 
-Spend judgment on the business rules that distinguish the product; keep simple use cases, generic support work, and local glue direct.
+Keep local code focused on the business rules that distinguish the product. Prefer an existing capability or mature upstream implementation for general work. Adding an always-on service or controller needs a clear operational benefit over a library or a short-lived tool.
 
 ## Precedence
 
@@ -76,7 +76,7 @@ Choose a solution that meets current commitments and can be maintained over the 
 ## References
 
 - [Environment Scope And Temporary Storage](references/environment-and-storage.md): environment inputs, caches, where disposable scratch lives, and the reuse, isolation, builder, and cleanup method for development services a task starts.
-- [Local Dependency Selection](references/dependency-selection.md): choosing between existing capability, library, and custom code.
+- [Local Dependency Selection](references/dependency-selection.md): choosing between existing capabilities, upstream tools or services, libraries, and custom code.
 - [Compatibility And Migration](references/compatibility-and-migration.md): public or persisted contracts, retained data, and shipped temporary mechanisms.
 - [Replacement And Cutover](references/replacement-and-cutover.md): the single owner of cutover, proving-environment, and rollback doctrine.
 - [Quality Gates, Formatting, And CLI Conventions](references/quality-gates-and-formatting.md): repository checks, new gates, formatters, and custom command-line interfaces.
