@@ -4,7 +4,7 @@ Read this when a plan needs delivery or approval detail, coordination of delegat
 
 ## Requirements Versus Means
 
-General approval binds the objective, scope, authority, exclusions, and required outcome acceptance at the delivery endpoint. Model-proposed guards, compatibility checks, hashes, dependency edges, intermediate simulation harnesses, duplicate cross-layer assertions, and candidate local commands stay revisable by the executor, who keeps protected behavior, real consumer contracts, and explicit user choices. Observed files, revisions, environment snapshots, and initial write regions help an executor investigate; they become boundaries only when explicitly designated.
+Preserve the objective, acceptance meaning, explicit choices, exclusions, and applicable standards and authority. Explain what a suggested route protects so the executor can adapt it to current evidence. Identify actual access limits separately from the expected file set.
 
 Evidence supports a behavior under particular inputs and conditions. A later change invalidates the claims it touches; judge relevance before deciding what to rerun, and use behavior evidence to support behavior claims.
 
@@ -14,25 +14,23 @@ Apply the active repository's and host's authority boundaries together with `dev
 
 List only genuinely uncovered owner decisions, explicit repository/user exclusions, and external capability blockers. An implementation product, technical check, routine prerequisite, or discoverable fact is executor work; a missing external account or access capability blocks only the step that uses it. Report local completion honestly while a required external result is absent.
 
-Pause only when proceeding would change the main goal, risk irreversible state or external damage, or cross an explicit repository or user boundary; independent authorized work continues.
-
 ## Authority Record Updates
 
 When a later user instruction changes task authority, reconcile it with the current objective, scope, and endpoint. Where the record update is authorized, rewrite the authorization block of the plan or approval summary as one current account: permitted actions and targets, accepted risks, remaining exclusions, and unresolved decisions. Merge still-valid permissions and constraints, remove superseded ones, update affected delivery dependencies, and leave chronology and original wording in conversation or version history. The authorized record update includes recording the change without separate permission.
 
 ## User-Facing Decision
 
-When a genuine decision is outstanding, state the outcome, impact, and unresolved boundary clearly. For a plan-only request, make clear the document is a proposal and name the decision that enables execution. For already-authorized work, record the effective scope and continue through the delivery endpoint. Local facts, generated artifacts, routine prerequisites, ordinary verification, dispatch refinement, and accepted repair are executor work; once the user answers a real blocker, resume the original task immediately.
+For a genuine decision, state what depends on it, your recommendation, and what each answer changes. Show what can proceed under existing authority.
 
 ## Cohesive Work And Dispatch
 
-A plan records acceptable behavior, reasons, ownership, dependencies, known write regions, protected boundaries, and how results join, and leaves undiscovered filenames, local structure, glue, and ordinary investigation to the executor. From known facts, make the first useful local action or the first parallel assignments decidable; later implementation adapts splits to actual state, and only a newly incompatible goal or real boundary reopens planning. Slice selection at execution belongs to `implement-change`.
+Give the executor the evidence and rationale needed to start each independent result without repeating discovery. Carry forward relevant local findings with their source and conditions; point to accessible owner records for detail. Keep coupled work together across authorized files and repositories. Show known write regions and shared resources where coordination matters.
 
-A cohesive worker slice investigates, implements, tests, diagnoses, and repairs its own bounded result. A writable task may cover multiple repositories through one access grant list; capability follows the grants. The main agent keeps assignment, overall progress, verification strategy, and final acceptance. Represent a predecessor only when its output is a genuine input, and record a join only for a real input, shared resource, or integration decision. Optional execution and thinking profiles are provider-neutral hints described in `references/delegation-profiles.toml`; implementation proceeds when a mapping is missing.
+For shared decisions, identify which facts owners can share or look up within their access and who resolves each open question. Where a change would affect another result, identify who needs to know and what they may need to adjust. Carry these dependencies into the brief (`references/delegated-execution.md` in `implement-change`).
 
-Execution preferences describe fast turnaround, balanced cost and quality, or deep work; independent thinking effort describes light, standard, or deep reasoning. Assign the `deep` execution preference when a planned slice spans tightly coupled multi-repository contracts, delicate integration, or complex multi-component repair where first-pass convergence outweighs lower per-token cost, and keep routine bounded slices on the default or `balanced` preference. Use an execution preference alone when the host route already provides suitable thinking effort. Hosts own concrete model bindings, provider adaptation, and fallback. When isolated candidates are used, note any dependency on candidate integration.
+Order work by the input or protection each action actually needs. A stable target can support review or verification while other results evolve. Join only where a decision, shared resource, integration, or check needs the combined work.
 
-When the host supports peer messaging or a shared workspace, record who owns the relevant files and shared resources and which decisions need the assigner, using `references/delegated-execution.md` in `implement-change` for the brief and coordination at dispatch.
+Use optional execution and thinking preferences from `references/delegation-profiles.toml` when a task warrants a particular tradeoff. Favor depth when first-pass convergence on a delicate change outweighs cost. Hosts own concrete model bindings, provider adaptation, and fallback.
 
 ## Fresh-Main Handoff
 

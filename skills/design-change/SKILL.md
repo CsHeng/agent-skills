@@ -12,20 +12,20 @@ Resolve the decision needed to achieve the user's outcome with a maintainable so
 - the user explicitly requests a design artifact
 - a material decision about goals, non-goals, acceptance, ownership, compatibility, or recovery remains genuinely undecided
 
-Resolve one newly exposed boundary conflict and return to the original task. A request to document settled decisions authorizes no implementation. When the outcome is settled and only the evidence that would prove it is open, use `references/oracle-selection.md` in `skills-routing`. When the user asks to grill, stress-test, harden, challenge, or interrogate a design or plan, read [Stress-Test Mode](references/stress-test-mode.md).
+Resolve a newly exposed boundary conflict and return to the original task. When the outcome is settled and only the evidence that would prove it is open, use `references/oracle-selection.md` in `skills-routing`. When the user asks to grill, stress-test, harden, challenge, or interrogate a design or plan, read [Stress-Test Mode](references/stress-test-mode.md).
 
 ## Outcomes And Constraints
 
-Start with the user's problem, the behavior that would resolve it, and the constraints that protect a real interest. Before proposing a mechanism, compatibility promise, or verification requirement, establish the current need and compare its total maintenance cost with a simpler way to meet it. Separate those requirements from the model's proposed means, and read [Goal Alignment](references/goal-alignment.md) when a goal-means mismatch, material tradeoff, acceptance ambiguity, authority gap, or clarification question needs resolution.
+When the user wants to discuss requirements before making changes, explore the tradeoffs in the conversation and leave the workspace untouched. Start with the user's problem, the behavior that would resolve it, and the constraints that protect a real interest. Before proposing a mechanism, compatibility promise, or verification requirement, establish the current need and compare its total maintenance cost with a simpler way to meet it. Separate those requirements from the model's proposed means, and read [Goal Alignment](references/goal-alignment.md) when a goal-means mismatch, material tradeoff, acceptance ambiguity, authority gap, or clarification question needs resolution.
 
-Design the target state. Replacement, cutover, dual-running, and rollback follow `references/replacement-and-cutover.md` in `development-standards`; a design-only request authorizes neither route's execution.
+Design the target state. Replacement, cutover, dual-running, and rollback follow `references/replacement-and-cutover.md` in `development-standards`.
 
 ## Design Criteria
 
-- **Ground in project truth:** Establish enough current truth to explain the problem and the useful delivery endpoint at the depth the decision needs; keep a design-only request design-only. When the host supports peer messaging, parallel research and review agents may exchange relevant evidence directly while you keep design decisions (`references/delegated-execution.md` in `implement-change`).
+- **Ground in project truth:** Establish the facts the decision needs. For choices shared across owners, identify who relies on each choice, where they can find its evidence, and who can revise it. For parallel research or review, use `references/delegated-execution.md` in `implement-change`.
 - **Compare options by maintenance burden:** Weigh viable options—including keeping the current implementation or making a smaller change—against the outcome and long-term maintenance cost. Unless the user fixed the library or standard-library choice, select the dependency boundary directly (`references/dependency-selection.md` in `development-standards`): default to a mature community library or framework for non-trivial general capabilities and use the standard library directly for small self-contained operations. Stop investigating once the choice is supported; compose `architecture-patterns` for a material persisted architecture boundary.
 - **State decisions and leave local means open:** Record the chosen behavior, material reasons, selected libraries with the capability boundary each owns versus local domain code, protected boundaries, ownership, and the evidence that distinguishes success from failure. Add compatibility or recovery machinery only for an actual consumer, state transition, or failure.
-- **Size the artifact and review conditionally:** Write a reviewable artifact at the level of the decision in the project's document owner (a small design may be a few connected paragraphs). Invoke `review-change` only when a trigger in `review-change` holds; adjudicate findings, repair accepted defects, and recheck affected evidence. In the closing response, distinguish a supported design from execution readiness and name any material missing or unverified prerequisite.
+- **Size the artifact and review conditionally:** For a requested or required design record, write it in the project's document owner at the level of the decision (a small design may be a few connected paragraphs). Invoke `review-change` only when a trigger in `review-change` holds; adjudicate findings, repair accepted defects, and recheck affected evidence. In the closing response, distinguish a supported design from execution readiness and name any material missing or unverified prerequisite.
 
 ## Artifact Guidance
 
@@ -39,4 +39,4 @@ Design records settled intent and boundaries; execution follows the active repos
 - `needs-decision`: qualified as `design` when a material design decision remains unresolved, or `user` when a user or external decision blocks the affected action
 - `split-scope`: the proposed milestone does not form a coherent change
 
-An explicitly requested design ends at its requested endpoint. A design decision made during already-authorized implementation resumes that work in the same turn once resolved.
+Stop at the requested discussion or design. Within authorized delivery, continue with the work each decision enables in the same turn.

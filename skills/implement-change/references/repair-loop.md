@@ -19,7 +19,7 @@ Before treating an unavailable gate as a completion blocker, identify the approv
 
 ## Stop For The Actual Blocker
 
-- Contradictory acceptance, an invalid design premise, or a required scope or dependency change: preserve evidence and return `needs-decision` qualified as `plan` or `design`, leaving the approved baseline unchanged.
+- Contradictory acceptance, an invalid design premise, or a scope or dependency change beyond the executor's discretion: preserve evidence and return `needs-decision` qualified as `plan` or `design`, leaving the approved baseline unchanged.
 - Missing authority, input, or environment capability: return `needs-decision: authority` or `blocked` with the exact gap. Independently completable work proceeds; report the whole task as unfinished. After the user answers, resume the original repair.
 - Repeated diagnosis with no new evidence and no reasonable in-scope path: return `blocked`, stating what was tried, excluded, and still missing.
 - User cancellation or an explicit invocation time, call, or resource budget: obey it and return `blocked` with current evidence and remaining work.

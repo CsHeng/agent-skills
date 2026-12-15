@@ -12,19 +12,21 @@ Complete the user's authorized outcome with the smallest durable change. `develo
 - an explicit bounded user request or approved plan authorizes repository mutation
 - implementation, verification, conditional review adjudication, and bounded repair need one semantic owner
 
-A bounded request is sufficient authorization for implementation. Undecided goals, boundaries, or acceptance go to `design-change`; unresolved ordering, cross-actor coordination, or authority gates go to `plan-change`.
+A bounded request to make the change is sufficient; respect any narrower endpoint the user sets. Undecided goals, boundaries, or acceptance go to `design-change`; unresolved ordering, cross-actor coordination, or authority gates go to `plan-change`.
 
 ## Preconditions
 
-- Establish the objective, allowed surfaces, protected behavior, acceptance evidence, and known user changes from the approved plan when present, otherwise from the request and applicable project contracts. Resolve discoverable facts directly in the authorized workspace.
+- Establish the objective, protected behavior, scope, and acceptance from the current request, approvals, and project contracts. Reuse investigation from design and planning while its premises hold; check for drift and resolve gaps directly.
 - Inspect `git status --short` and preserve unrelated existing work.
 - Apply the active repository's and host's authority boundaries together with `development-standards`: execute through the authorized delivery endpoint—honoring upfront user approvals that clear known gates—without pausing between internal phases or handing back solvable prerequisites.
 
 ## Goals, Discretion, And Continuity
 
-Main goals, necessary conditions, user-fixed technical choices, exclusions, explicit user-fixed checks, and inviolable boundaries bind. Plan approval binds required outcome and boundary acceptance at the delivery endpoint; model-inferred task splits, ordering, guards, compatibility machinery, and local proof methods stay revisable within that intent under existing approval. Authorized best-effort secondary work may be adapted or omitted on evidence while the main goal continues, with the discretion and its effect recorded; a required result keeps its label and oracle.
+Keep required results, user-fixed choices and checks, applicable standards, exclusions, and safety and authority boundaries intact. Within them, adapt the approach, files, order, division of work, and local proof to the evidence. Report material tradeoffs, including the effect of adapting or omitting authorized best-effort work.
 
-Continue autonomously until every requested part of the authorized outcome is delivered or a real boundary stops it. Status notes, completed milestones, remaining work, and non-blocking recommendations travel in the same turn with the next ready action (or with a supported worker-wait yield when only running workers remain), while work independent of a pending user answer continues. After the user answers a blocking decision, resume the original authorized task immediately; when a later instruction changes task authority, reconcile it into one current account in the authorized plan record (`plan-change` delivery reference). Before ending, compare the actual result and evidence against every requested item. Host interruption, user cancellation, or an explicit caller budget ends work as `blocked` with the remainder named.
+Advance each authorized result as its own inputs become ready, even when another is blocked. Settle shared decisions with the affected owners and run independent work in parallel when useful. A stable target can support review or verification while other work continues. Join where a decision or check needs the combined result.
+
+Continue autonomously through every requested part. Pair progress notes, milestones, and non-blocking recommendations with the next ready action in the same turn, or a supported wait when only running workers remain. Resume affected work when a blocking decision is answered; reconcile changed authority in the authorized plan record (`plan-change` delivery reference). Before ending, compare results and evidence against every requested item. Host interruption, user cancellation, or an explicit caller budget ends work as `blocked` with the remainder named.
 
 During long tasks keep the objective, current result, remaining work, real blockers, and effective authority recoverable at milestones and handoffs. `plan.md` is an authorization, boundary, and handoff record; transient step tracking lives in working context or the host's passive task list, and `plan.md` changes only for an explicit authority, scope, or decision change or a handoff or terminal summary. Completion is the main agent's judgment from actual results and evidence.
 
@@ -49,7 +51,7 @@ Work toward a thin real path with useful local feedback first; for replacements,
 
 ## Delegation And Profiles
 
-Read [Delegated Execution](references/delegated-execution.md) before slicing work, dispatching or continuing a worker, coordinating peers, or recovering a failed invocation. The main agent judges delegation economics, assigns work, tracks overall progress, and owns scope control, verification strategy, final acceptance, and the final response.
+The main agent keeps sight of the user's goal and owns assignments, verification strategy, acceptance, and the final response. Keep meaningful progress visible so the user can steer. Read [Delegated Execution](references/delegated-execution.md) when choosing assignments, briefing or continuing a worker, coordinating peers, or recovering a failed invocation.
 
 Optional execution and thinking profiles are provider-neutral hints; concrete model bindings and capability adaptation belong to the host, and an absent mapping falls back to a compatible default or local execution. Preserve an explicit user choice of model or thinking level through ephemeral invocation parameters; durable route config changes only under separate authority.
 
@@ -62,7 +64,7 @@ Optional execution and thinking profiles are provider-neutral hints; concrete mo
 ## Outcomes
 
 - `ready`: the authorized delivery endpoint is reached, required verification passes, and no accepted finding remains. Disclose authorized secondary tradeoffs when main goals hold, and report completed local work honestly when a downstream step stops on an explicit boundary (`needs-decision: authority`) or missing external capability (`blocked`).
-- `needs-decision`: qualified as `plan` (approved scope, order, or verification is insufficient), `design` (evidence invalidates an approved design boundary), or `authority` (next step crosses an explicit boundary or risks unapproved irreversible impact), after finishing independent authorized work. Include evidence, a recommendation, and what each answer changes.
+- `needs-decision`: qualified as `plan` (a necessary coordination or verification decision remains open), `design` (evidence invalidates an approved design boundary), or `authority` (next step crosses an explicit boundary or risks unapproved irreversible impact), after finishing independent authorized work. Include evidence, a recommendation, and what each answer changes.
 - `blocked`: a required prerequisite, evidence source, or capability remains unavailable after diagnosing and working through ordinary obstacles (retrying transient errors, fixing calls, or using an available fallback), diagnosis yields no new evidence with no in-scope path left, or work stopped on cancellation or an explicit budget. Name the actual reason, what was tried, and the remaining work; distinguish environment or harness defects (missing tool, broken credential, silent tool failure, without exposing secret values) from task-logic failures so later maintenance can fix the environment directly.
 
 Report what changed, the evidence, and material limits or unfinished work; include review or repair conclusions when they affect acceptance, and report only actions actually performed.

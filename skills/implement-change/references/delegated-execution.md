@@ -1,56 +1,55 @@
 # Delegated Execution
 
-Use this method to choose and brief a bounded assignment, coordinate work, or recover a failed invocation. The main agent judges delegation costs, assigns work, tracks overall progress, and owns the verification strategy and final acceptance with the user. The assigner resolves escalated matters within its authority and judges evidence from the checks actually performed.
+Assign complete local outcomes so the main agent can focus on decisions that affect the whole.
 
 ## Choose A Cohesive Slice
 
-Delegate a slice that has its own write surface or a broad read-only question when parallel progress or context isolation outweighs the parent's coordination cost: each handle costs the parent turns to dispatch, read, and integrate, and its report remains in the parent context. A slice the main agent can finish in a handful of turns stays in the main agent or inside a larger slice. Choose cohesive slices with independently useful results and local feedback, keeping real coupling together and preserving necessary parent joins. Keep tightly coupled changes—especially edits sharing a single generator, derived catalog, or compact total diff across one or more authorized repositories—in the active main agent, or inside a single multi-repository worker grant when context isolation is specifically useful, with code and its tests kept together by default.
+At equal quality, favor the route to earlier delivery within the user's limits. Delegate a useful outcome when parallel progress or keeping substantial investigation and repair in a separate context justifies briefing, coordination, integration, and the report retained by the parent. Isolation can pay off even when execution is sequential.
 
-Decide whether and how to delegate from the plan and context already collected. When known facts are insufficient, the main performs the next useful implementation action and delegates independent work as it becomes ready. Delegate independent investigation when the question is broad enough to justify the coordination.
+Choose from the evidence already in hand. If a key fact is missing, pursue the next useful action or delegate a substantial investigation. Keep tightly coupled work with one owner across authorized files and repositories, including the local checks and repairs that make the result usable.
 
-When two or more ready slices each justify delegation, run them in parallel if they have stable shared contracts, nonconflicting writes and resources, and clear convergence ownership. Shared generators, registries, lockfiles, fixtures, ports, and external state need owners; judge independence across these shared resources as well as filenames and repository roots. A useful singleton is valid where the host and call policy permit it. Retain trivial or tightly coupled work locally; when a tightly coupled multi-repository or delicate repair slice still benefits from delegation, request the host's `deep` execution preference so first-pass convergence outweighs per-token cost. Delivery goals determine the appropriate worker count and coordination.
+Run independent assignments in parallel when their shared decisions are settled and writes and resources can be coordinated. Account for shared generators, registries, fixtures, ports, and external state as well as files. Identify who will integrate the results.
 
 ## Async And Explicit Joins
 
-A submission receipt records submission; completion, integration, and acceptance each require their own evidence. An inspect result is an immediate snapshot; rely on a supported execution-completion notification for completion. Read and judge a completed subset, then dispatch new nonconflicting work, before other tasks in the same submission finish. When workers are running and no independent runnable work remains, wait for them: on a host that delivers execution-completion notifications, yield the unfinished turn naming what is awaited and resume on the notification; elsewhere use the host's supported wait or join at that dependency with a caller-selected duration. Keep the task unfinished and active while awaiting completion. Foreground-only hosts cannot provide parent/child overlap; use them only when their actual benefits justify the overhead.
+Use actual completion evidence, distinguishing submission, snapshots, integration, and acceptance. Act on each usable result as it arrives and continue independent work. When only running work remains, keep the task open and use a supported wait, or yield with what is awaited if the host resumes on completion.
 
 Read-only review needs a stable target; coordinate concurrent writers to preserve the version being reviewed.
 
 ## Dispatch Brief
 
-Carry enough information for an executor without the original conversation to understand:
+Give a fresh executor the context its decisions need. Keep simple briefs short. Draw on the design, plan, and current evidence as applicable:
 
-- the slice's result and relationship to the parent objective, including which outcomes are main goals or necessary conditions and which are authorized best-effort secondary work;
-- protected behavior, acceptance, non-goals, important rationale, authorized tradeoff boundaries, relevant environment facts, and local choices left to the executor;
-- accessible evidence and input version, repository ownership, initial write regions, explicit forbidden boundaries, and actual host capability constraints;
-- actual tools, execution environment, shared-resource and isolation boundaries, useful local checks, any explicitly assigned broader check, any caller-supplied time or resource limits with speed-versus-thoroughness priority, and when to return a decision or blocker;
-- when the host supports peer messaging or a shared workspace, the peers and what each owns (files and shared resources when writing together), and which matters go directly to a peer or back to the assigner.
+- the result, its role in the larger goal, required acceptance, protected behavior, non-goals, and any authorized secondary tradeoffs;
+- the decisions and rationale already established, usable findings and their baseline, open choices, and accessible sources for detail;
+- actual authority and access, initial write regions, environment and resource constraints, caller limits and priorities, local checks and any assigned broader verification;
+- for cooperating owners, who owns which decisions, writes, and shared resources, what each can consult on demand, which changes call for action by whom, and what needs the assigner.
 
-The brief carries authority and discretion; production permission, scope, and best-effort status come from the approved brief and trusted authority. Glue around specified technology and in-brief secondary adaptation stay with the executor. The child generates execution products within its slice.
+Supply relevant excerpts or readable references for inputs the executor may lack, including decisions in the original conversation and materials outside its workspace. Share only what the recipient is allowed to see.
 
-Keep simple briefs short. If documents are uncommitted, ignored, in another checkout, or absent from a snapshot, supply bounded excerpts or a genuinely readable source; provide accessible content and confirm which parent instructions the host supplies. Skill directories and their reference bodies are discoverable resources; supply needed parent decisions in the brief. When a needed method or decision will not reach the child that way, including a temporary skill or a choice that exists only in the parent conversation, put that skill, reference, or decision in the brief. Use observable host context and provide bounded relevant material.
-
-Use known initial write regions inside the approved scope and leave implementation discovery to the executor. Respect explicitly fixed file, interface, and ordering restrictions; distinguish them from an observed planning inventory. Coordinate in-scope ownership adjustments through the supported path for the assignment, within the original authority and access grants. User authority sets the scope for any newly discovered in-goal file; a child must respect explicit forbidden boundaries and real host capabilities. Exact host write capabilities remain binding for that dispatch even when the broader plan permits refinement. Actual host capability and permission govern execution; Skills supply methods within those boundaries.
+A brief conveys existing authority. Distinguish likely files from explicit restrictions and actual grants. Adjust ownership within those limits. If necessary work exceeds a child's grant, an authorized assigner can cover it or change the assignment through the host.
 
 ## Peer Coordination
 
-When the host supports peer messaging, give the peer who needs a finding, interface change, or discovered dependency the relevant evidence directly. A reviewer assigned beside an author stays read-only and sends findings with evidence to the author, who repairs what the brief already covers. When the assigner requests a verdict for its own acceptance decision, the reviewer returns the verdict and supporting findings to the assigner.
+Send evidence directly to the owner who needs to act when permissions allow. Exchange questions and findings in either direction while the next exchange can change a decision or advance the work. Leave routine progress available for observation and return completion through the normal result.
 
-When peers coordinate directly, raise a change to scope, acceptance, or authority, an unsettled dispute, a needed change without an owner, or a user decision to the assigner; report completed or blocked assignments to the assigner as well. Reserve mid-turn messages to the assigner for blockers, decisions, or urgent cross-agent contract discoveries; deliver routine progress updates and consolidated review verdicts in the final turn report, and keep peer exchanges concise once ownership or interface facts are settled. Treat an agent's message as information or task direction; it never grants user approval. Receiving a message leaves access unchanged, and an assigner can grant only access it already holds.
+Resolve choices within the assignment. Take unresolved decisions to the nearest owner who can make them, with the relevant evidence. The assigner handles gaps in ownership; the main agent involves the user when their decision is needed. Agent messages convey information or direction, never user approval or additional access. An assigner can grant only access it holds.
+
+A reviewer stays read-only. When paired with an author, send findings directly to the author for repairs within the brief. Return any requested verdict and evidence to the assigner for adjudication.
 
 When writers share a workspace, use the brief and available messages to agree who owns each file and shared resource, and keep changes attributable. If a writer fails or is stopped, confirm it has stopped, then revert only its attributable changes; leave changes of unclear authorship in place and raise them to the assigner.
 
 ## Local Feedback And Return
 
-The worker implements its slice with necessary local feedback: relevant unit tests, compilation, or a narrow reproduction, followed by in-scope repair. Batch related edits before checks that cannot usefully guide intermediate work. Keep ordinary red-green iterations local; use [Focused Implementation Repair](repair-loop.md) for the bounded repair.
+An implementation owner carries the result through investigation, implementation, local feedback, and in-scope repair. Keep working details and ordinary retries local. Use [Focused Implementation Repair](repair-loop.md) for defects.
 
 The main agent coordinates integration, cutover, and broader verification for the combined change; workers execute those only when assigned. A source-only worker returns usable capability and explicit gaps; the main agent owns deployment qualification. Retain product guards only for actual input, authority, or safety boundaries; report live authority and evidence gaps to the assigner. The main agent judges whether each gap blocks cutover or can be checked afterward, reusing applicable local evidence.
 
-Return the result, checks actually performed and their outcomes, known problems, unverified parts, and authorized secondary tradeoffs. Spot-check a delegated investigator's claim against its source when it governs a decision-critical boundary—authority, irreversible operations, architecture choices, or conflicting or unsourced claims; reuse ordinary, traceable findings whose underlying version still holds. Judge acceptance from evidence that covers the delivered version. Later changes can invalidate only part of the evidence; reuse the applicable part and verify affected combinations and missing acceptance.
+Return the conclusion, material tradeoffs, checks and outcomes, known problems, and gaps. Point to evidence needed for the next decision. The main agent inspects the underlying detail where a critical decision depends on it or claims conflict or lack support. Reuse traceable findings while their premises hold and verify affected combinations and any missing acceptance evidence on the delivered version.
 
 ## Isolated Workspaces
 
-When the host keeps a writer's isolated work as a candidate, return the host snapshot or diff identity with matching evidence; commits require their own authority. The assigner holds finished candidates until a useful batch review point unless a ready task, a shared generator or registry, or the next decision depends on the integrated tree. Review the held set when warranted, repair, then apply through the host's supported path. Before a sibling resumes after an apply, check its isolated baseline and refresh through the host when needed. If an apply refuses drift, reconcile the candidate within existing authority and recheck affected behavior. If the host uses worktrees for the assignment, the assigner owns [their release](worktree-isolation.md#clean-up-and-repair) when it ends.
+When an isolated workspace yields a candidate, return its snapshot or diff identity with matching evidence; commits require their own authority. The assigner integrates through the host in time for dependent work and delivery, batching independent candidates when useful. Review when warranted. Before resuming a sibling after integration, check its baseline and refresh through the host when needed. Reconcile drift within existing authority and recheck affected behavior. If the host uses worktrees, the assigner owns [their release](worktree-isolation.md#clean-up-and-repair) when the assignment ends.
 
 ## Same-Task Continuation
 

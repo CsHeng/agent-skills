@@ -16,21 +16,21 @@ Implementation requires authority beyond the plan artifact. An unresolved materi
 
 ## Planning Criteria
 
-- **Ground in verified current state:** Read the request, relevant design decisions, and enough implementation truth to identify the user-visible result. Confirm each existing path, schema key, consumer, and owner the plan cites against current source before finishing, and mark new target paths as proposed.
+- **Ground in current evidence:** Reuse the design's investigation where its premises still hold. Resolve gaps and check for drift in the sources, consumers, and ownership the plan relies on. Distinguish observed inputs from proposed changes.
 - **Bind intent; leave means revisable:** Preserve the user's goal, explicitly fixed choices, real acceptance, and safety and authority boundaries; treat model-derived guards, compatibility machinery, task splits, and local proof routes as revisable under `development-standards`. Keep a simpler in-scope route open when it preserves required behavior, and carry operating and maintenance rationale for migrations (`skills-routing:language-selection` owns language-move benefit judgment).
-- **Front-load a thin real path:** Identify cohesive outcomes, real dependencies, and owners, putting an early thin real business path first with only its genuine prerequisites ahead of it. Size task IDs to the change and name paths and assets for domain responsibility.
+- **Plan by outcome:** Identify what each owner needs to start, with only genuine prerequisites ahead of the first thin business path. Show which results can advance independently and where a shared decision, resource, or check brings them together.
 - **Separate real gates from executor work:** Name only genuine unresolved owner decisions, external access blockers, or explicit repository or user boundaries under `development-standards`; leave discoverable facts, generated artifacts, and routine prerequisites to the executor. State the useful delivery endpoint while respecting explicit narrowed scopes.
 - **Specify verification at two levels:** Separate binding outcome and boundary acceptance at the delivery endpoint from revisable candidate local proof methods (fast unit or schema checks, existing owner suites, optional reproducers); a small plan may name outcome acceptance alone. Reuse deterministic checks plus authorized real-path verification rather than adding redundant simulations. Read `references/oracle-selection.md` in `skills-routing` when the oracle is open and `testing-strategy` when coverage or lanes need design; recompute checks when a mechanism is removed.
-- **Plan recovery and initial dispatch:** Plan recovery for actual risky transitions before the affected operation, normally fix-forward (`references/replacement-and-cutover.md` in `development-standards`). From known facts, make the first useful local action or parallel assignments decidable ([Delivery And Delegation](references/delivery-and-delegation.md)); implementation adapts splits to actual state, and only a goal or boundary conflict reopens planning.
-- **Review conditionally and finish cleanly:** Check the route for omitted outcomes, unnecessary mechanisms, and real blockers. Invoke `review-change` only when a trigger in `review-change` holds; adjudicate findings and rereview only affected or still-uncertain decisions. For a plan-only request, distinguish plan completion from execution readiness and name missing prerequisites or pending user decisions; when planning arose inside already-authorized work, start the first ready task in the same turn.
+- **Plan recovery and initial dispatch:** Plan recovery for actual risky transitions before the affected operation, normally fix-forward (`references/replacement-and-cutover.md` in `development-standards`). Give a fresh executor enough evidence to choose the first useful local action or parallel assignments.
+- **Review conditionally:** Check the route for omitted outcomes, unnecessary mechanisms, and real blockers. Invoke `review-change` only when a trigger in `review-change` holds; adjudicate findings and rereview only affected or still-uncertain decisions.
 
 ## Task Boundaries And Evidence
 
 Judge a proposed preparation task by the next result it enables or the concrete harm it prevents; otherwise move it to a later join, reuse an existing capability, or omit it. Split work where outcomes can be accepted or blocked independently; keep related implementation, tests, feedback, and repair together when they form one useful slice.
 
-Task IDs preserve continuity across decomposition changes: the parent may correct model-inferred splits, merges, dependencies, or order within the user's goal and authority, while an explicitly user-fixed restriction binds. Evidence invalidating a material premise returns `needs-decision: design`, while a simpler implementation of the same goal proceeds within the plan.
+Use task IDs where they help preserve continuity as the executor adjusts the split, order, or files. An explicit restriction or actual access grant binds; a planning inventory points to likely work. Revisit a design decision when evidence invalidates its material premise.
 
-When delegated implementation is planned, record known inputs, repository owners, initial write regions, shared-resource constraints, verification, and any real integration join. Use [Delegation Profiles](references/delegation-profiles.toml) when expressing an optional execution or thinking preference; concrete scheduling, workspaces, route bindings, and capability adaptation belong to the host.
+Read [Delivery And Delegation](references/delivery-and-delegation.md) for delivery decisions, changes in authority, coordination, or handoff. Use [Delegation Profiles](references/delegation-profiles.toml) for optional preferences; the host owns concrete routing.
 
 ## Plan And Handoff
 
@@ -42,4 +42,4 @@ Use the project's declared document owner and make the plan and its necessary in
 - `needs-decision`: qualified as `design` when a material goal or boundary is unresolved, or `user` when a specific user or external prerequisite blocks the affected action
 - `split-scope`: the proposed milestone does not form a coherent execution package
 
-A plan describes authority; trusted approval grants it. A planning decision that arose during authorized work resumes that work in the same turn once resolved.
+When the user asks for a plan alone, deliver it and distinguish plan completion from execution readiness. During authorized delivery, continue with the work each planning decision enables in the same turn.
