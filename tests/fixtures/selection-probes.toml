@@ -255,8 +255,15 @@ counterexample = "Move the hard-coded API key out of the source code."
 counterexample_primary = "security-guardrails"
 
 [[probes]]
+id = "single-platform-build-cache"
+request = "Our amd64-only CI restores Go modules but the Dockerfile downloads them again. Trace which cache the build actually uses."
+primary = "docker-image-build"
+counterexample = "Our deployment is failing after a new image rolled out. Find whether the registry, node networking or container runtime is responsible."
+counterexample_primary = "runtime-diagnosis"
+
+[[probes]]
 id = "multiarch-image"
 request = "Build the image for both amd64 and arm64 with buildx."
-primary = "docker-multiarch-build"
+primary = "docker-image-build"
 counterexample = "Harden the Dockerfile with a non-root user and a minimal base image."
 counterexample_primary = "security-guardrails"

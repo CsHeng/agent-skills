@@ -67,13 +67,18 @@ instead_of = ["analyze-project"]
 
 [[clusters]]
 id = "runtime-and-safety"
-members = ["runtime-diagnosis", "error-patterns", "logging-standards", "security-guardrails", "sops-age-guardrails", "docker-multiarch-build"]
-question = "Is the cross-component operational failure still undiagnosed, or is the decision a recovery policy for a known failure boundary, log events, preventive security controls, SOPS rules, or multi-architecture images?"
+members = ["runtime-diagnosis", "error-patterns", "logging-standards", "security-guardrails", "sops-age-guardrails", "docker-image-build"]
+question = "Is the decision about Docker image construction and build cache reuse, a live failure across components, recovery policy, log events, preventive security controls, or SOPS rules?"
 
 [[clusters.handoffs]]
-when = "Diagnose a cross-component operational incident whose state owner is unknown, including a container runtime failure unrelated to image architecture."
+when = "Build, validate or publish a Docker image, choose its target platforms, or trace cache misses to Dockerfile inputs, a builder or its cache lifecycle."
+owner = "docker-image-build"
+instead_of = ["runtime-diagnosis", "security-guardrails"]
+
+[[clusters.handoffs]]
+when = "Diagnose a cross-component operational incident whose state owner is unknown, including a live container failure after deployment."
 owner = "runtime-diagnosis"
-instead_of = ["error-patterns", "docker-multiarch-build"]
+instead_of = ["error-patterns", "docker-image-build"]
 
 [[clusters.handoffs]]
 when = "Design in-process error handling or retry behavior for a known failure boundary."
@@ -96,9 +101,9 @@ owner = "logging-standards"
 instead_of = ["error-patterns", "security-guardrails"]
 
 [[clusters.handoffs]]
-when = "Implement input validation, injection prevention, CORS, TLS, upload controls, or container hardening without a multi-architecture concern."
+when = "Implement input validation, injection prevention, CORS, TLS, upload controls, or container hardening as the primary goal."
 owner = "security-guardrails"
-instead_of = ["logging-standards", "docker-multiarch-build"]
+instead_of = ["logging-standards", "docker-image-build"]
 
 [[clusters.handoffs]]
 when = "Edit SOPS creation rules, encryption regexes, or age recipient boundaries."

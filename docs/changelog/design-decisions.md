@@ -1,5 +1,9 @@
 # Design Decisions
 
+## 2026-12-16 — Docker Image Build Scope
+
+`docker-image-build` replaces `docker-multiarch-build`. Single-platform builds have the same Dockerfile, builder lifecycle and publication decisions as multi-platform builds. A CI dependency cache hit can coexist with a cold image build, so the Skill distinguishes job caches, layer results and mutable mounts. Cross-compilation and multi-platform validation move to a reference selected by the requested targets. Projects own storage locations, budgets and delivery destinations.
+
 ## 2026-11-21 — Explicit Simplify Entry
 
 The simplification method moves from a `skills-routing` reference into the explicit `simplify` Skill, so one named entry owns both the method and a periodic cleanup across code, comments, tests, lint rules, and documents. `skills-routing:simplification` is retired and the router hands the request to `simplify`. One entry serves every artifact kind because a cut follows a responsibility across those kinds, and separate entries would treat each other's material as a reason to keep their own.

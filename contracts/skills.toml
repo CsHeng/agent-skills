@@ -138,7 +138,7 @@ may_mutate_repo = true
 may_spawn_agent = false
 requires_explicit_user_request = true
 
-[skills.docker-multiarch-build]
+[skills.docker-image-build]
 category = "tool"
 activation_mode = "native"
 default_role = "primary"

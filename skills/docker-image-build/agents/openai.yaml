@@ -1,4 +1,4 @@
 interface:
-  display_name: "Docker Multiarch Build"
+  display_name: "Docker Image Build"
 policy:
   allow_implicit_invocation: true
