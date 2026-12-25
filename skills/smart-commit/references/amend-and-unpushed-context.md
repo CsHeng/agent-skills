@@ -1,10 +1,10 @@
 # Amend And Unpushed Context
 
-Read this when the user mentions amend or squash, or the branch is ahead of its upstream and recent commits may touch the same files.
+Read this when the user mentions amend or squash, or the branch is ahead of its upstream.
 
-## Unpushed Context
+## Unpushed Context And Push Behavior
 
-Overlap between recent unpushed commits and the current changes is context, and a new focused commit proceeds either way. Report the overlap when it is relevant:
+Overlap between recent unpushed commits and the current working-tree changes is informational context, and new focused commits proceed either way. Report the overlap when it is relevant:
 
 ```bash
 if git -C "$TARGET_REPO" rev-parse @{u} >/dev/null 2>&1; then
@@ -14,6 +14,10 @@ else
   git -C "$TARGET_REPO" log --oneline -5
 fi
 ```
+
+When the user requests a push alongside `smart-commit`, existing normal unpushed commits on the target branch (`@{u}..HEAD`) push together with any new commits—and push directly even when the working tree has no new diffs to commit. Do not stop to ask whether to include earlier unpushed commits, and do not construct merge-around commits to withhold them.
+
+Withhold or isolate earlier unpushed commits only when the user explicitly narrows the push in the current request (for example, asking to push only the current edits) or an active, still-binding exclusion in the current task requires it. Historical commit or merge messages describing earlier isolation (such as `without publishing ...` or `keeping ... local`) are past branch topology context, not an active prohibition against pushing.
 
 ## Amend
 
