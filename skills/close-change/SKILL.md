@@ -12,7 +12,7 @@ Decide whether a bounded change is complete for the requested close purpose.
 - implementation and required verification are complete
 - the user wants an explicit handoff, merge, release, cleanup, or closure judgment
 
-Discovering a missing review, truth sync, or authority at closure produces the matching `needs-` outcome. A standalone request to remove, prune, or repair a Git worktree uses `references/worktree-isolation.md` in `implement-change`.
+Discovering a missing review, truth sync, or authority at closure produces the matching `needs-` outcome. Reconciling a current or referenced conversation into verified work, Open Questions, truth updates, and conflicts goes to `reconcile-session`, and a standalone request to remove, prune, or repair a Git worktree uses `references/worktree-isolation.md` in `implement-change`.
 
 ## Closure Judgment
 

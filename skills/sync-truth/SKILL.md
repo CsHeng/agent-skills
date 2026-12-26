@@ -13,7 +13,7 @@ Update long-lived project truth from verified change evidence, and keep the user
 - stable documentation or durable operational facts need alignment with the implementation
 - a delivered change rests on user-fixed intent, preferences, or rejected alternatives that so far live only in a stage record or the conversation
 
-Read-only project explanation goes to `analyze-project`, implementation review to `review-change`, closure without truth updates to `close-change`, and restructuring of documentation ownership, layout, or search boundaries to `organize-docs`.
+Read-only project explanation goes to `analyze-project`, implementation review to `review-change`, closure without truth updates to `close-change`, auditing or wrapping up a conversation to reconcile landed work, Open Questions, and conflicts to `reconcile-session`, and restructuring of documentation ownership, layout, or search boundaries to `organize-docs`.
 
 ## Workflow
 

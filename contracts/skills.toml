@@ -56,6 +56,15 @@ may_mutate_repo = true
 may_spawn_agent = false
 requires_explicit_user_request = true
 
+[skills.reconcile-session]
+category = "workflow"
+activation_mode = "native"
+default_role = "primary"
+may_mutate_repo = true
+may_spawn_agent = false
+requires_explicit_user_request = true
+semantic_requires = ["organize-docs", "sync-truth"]
+
 [skills.close-change]
 category = "workflow"
 activation_mode = "native"

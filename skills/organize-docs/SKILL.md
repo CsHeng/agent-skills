@@ -16,7 +16,7 @@ Maintain a concise account of project intent, decisions, and current behavior wi
 - stable docs, paths, tests, or code need canonical terminology alignment
 - user-approved drift follow-up from `analyze-project` points to stable doc maintenance
 
-Read-only project-state explanation and local git or worktree status go to `analyze-project`; recording already verified behavior without changing ownership or structure goes to `sync-truth`.
+Read-only project-state explanation and local git or worktree status go to `analyze-project`, recording already verified behavior without changing ownership or structure goes to `sync-truth`, and auditing or wrapping up a conversation against repository truth and Open Questions goes to `reconcile-session`.
 
 ## Rules
 

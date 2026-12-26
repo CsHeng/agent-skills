@@ -1,5 +1,11 @@
 # Design Decisions
 
+## 2026-12-26 — Explicit-Request Session Reconciliation
+
+`reconcile-session` joins the portable workflow Skills as a `native` entry gated by `requires_explicit_user_request = true`, composing `sync-truth` and `organize-docs`. Long multi-topic conversations and fresh cross-session reviews need a three-way reconciliation among conversation intent and claims, verified code or read-only live state, and repository documentation and Open Questions. Keeping that audit separate preserves `sync-truth` for updating stable docs from one known verified change and `close-change` for read-only single-change delivery readiness.
+
+Conversation claims establish intent and candidates while code, diffs, and read-only runtime evidence establish implemented state, so every "done" claim is checked before entering docs or the landed-work review table. Unimplemented consensus merges into the repository's Open Questions owner with agreed-direction items distinguished from undecided design choices and prematurely promoted active-rule prose demoted. Wrap-up requests persist uncontested Open Question merges and verified truth updates directly while holding genuine contract contradictions read-only for user adjudication; audit-only requests keep the repository untouched.
+
 ## 2026-12-16 — Docker Image Build Scope
 
 `docker-image-build` replaces `docker-multiarch-build`. Single-platform builds have the same Dockerfile, builder lifecycle and publication decisions as multi-platform builds. A CI dependency cache hit can coexist with a cold image build, so the Skill distinguishes job caches, layer results and mutable mounts. Cross-compilation and multi-platform validation move to a reference selected by the requested targets. Projects own storage locations, budgets and delivery destinations.

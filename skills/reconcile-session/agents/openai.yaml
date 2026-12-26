@@ -1,0 +1,6 @@
+interface:
+  display_name: "Reconcile Session"
+  short_description: "Reconcile session work, Open Questions, and repo truth"
+  default_prompt: "Use $reconcile-session to reconcile this conversation's implemented work, unimplemented decisions into Open Questions, truth drift, and conflicts against the repository."
+policy:
+  allow_implicit_invocation: true

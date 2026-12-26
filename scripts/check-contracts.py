@@ -511,7 +511,7 @@ def validate() -> list[str]:
                     f"{skill_name}: mutation-capable skills need explicit request or approved-plan guard"
                 )
 
-        if skill_name in {"sync-truth", "organize-docs"}:
+        if skill_name in {"sync-truth", "organize-docs", "reconcile-session"}:
             if not entry.get("requires_explicit_user_request", False):
                 errors.append(
                     f"{skill_name}: direct mutation requires an explicit user request guard"

@@ -31,7 +31,7 @@ class WorkflowContractTests(unittest.TestCase):
         self,
     ) -> None:
         skills = self.contract["skills"]
-        for skill_id in ("sync-truth", "organize-docs"):
+        for skill_id in ("sync-truth", "organize-docs", "reconcile-session"):
             with self.subTest(skill=skill_id):
                 self.assertTrue(skills[skill_id]["requires_explicit_user_request"])
                 self.assertNotIn("requires_approved_plan", skills[skill_id])

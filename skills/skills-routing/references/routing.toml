@@ -40,15 +40,25 @@ when = "Report the outcome of the current implementation run."
 owner = "implement-change"
 instead_of = ["close-change"]
 
+[[clusters.handoffs]]
+when = "Judge whether one bounded verified change is ready for handoff, merge, release, or cleanup."
+owner = "close-change"
+instead_of = ["reconcile-session", "implement-change"]
+
 [[clusters]]
 id = "truth-and-docs"
-members = ["analyze-project", "organize-docs", "sync-truth"]
-question = "Answer current facts read-only, write already verified behavior and the user-fixed intent behind it into stable docs, or change documentation ownership, layout, or search boundaries?"
+members = ["analyze-project", "organize-docs", "sync-truth", "reconcile-session"]
+question = "Answer current facts read-only, reconcile a current or referenced conversation against repository truth and Open Questions, write one verified change and its user-fixed intent into stable docs, or change documentation ownership, layout, or search boundaries?"
 
 [[clusters.handoffs]]
-when = "Update stable docs to match verified behavior, including the user-fixed intent and rationale behind it, without changing documentation ownership or structure."
+when = "Update stable docs to match one known verified change, including the user-fixed intent and rationale behind it, without auditing a conversation or changing documentation ownership or structure."
 owner = "sync-truth"
-instead_of = ["organize-docs"]
+instead_of = ["organize-docs", "reconcile-session"]
+
+[[clusters.handoffs]]
+when = "At the user's explicit request, review, wrap up, or reconcile a current or referenced conversation against repository truth: verify landed work, consolidate agreed-but-unimplemented items into Open Questions, sync verified session-only facts, and surface conflicts."
+owner = "reconcile-session"
+instead_of = ["sync-truth", "organize-docs", "analyze-project", "close-change"]
 
 [[clusters.handoffs]]
 when = "Restructure documentation ownership, layout, or search boundaries rather than record verified behavior."
@@ -56,9 +66,9 @@ owner = "organize-docs"
 instead_of = ["sync-truth"]
 
 [[clusters.handoffs]]
-when = "Explain or audit current documentation, including README and AGENTS ownership, without a requested edit."
+when = "Explain or audit current documentation, including README and AGENTS ownership, without a requested edit or conversation audit."
 owner = "analyze-project"
-instead_of = ["organize-docs", "sync-truth"]
+instead_of = ["organize-docs", "sync-truth", "reconcile-session"]
 
 [[clusters.handoffs]]
 when = "Diagnose a live cross-component incident whose runtime data path or state boundary is the primary question."
@@ -262,23 +272,28 @@ instead_of = ["none", "close-change"]
 
 [[clusters]]
 id = "session-and-history"
-members = ["skills-routing:memory-boundary", "analyze-project"]
-question = "Does the request concern continuity of the current task or the contents of the repository?"
+members = ["reconcile-session", "skills-routing:memory-boundary", "analyze-project"]
+question = "Reconcile a conversation's landed work, Open Questions, and conflicts against the repository, preserve active-task context across compaction or handoff, or answer current repository facts read-only?"
+
+[[clusters.handoffs]]
+when = "Review, wrap up, or audit a current or referenced conversation against repository state, Open Questions, and stable documentation."
+owner = "reconcile-session"
+instead_of = ["skills-routing:memory-boundary", "analyze-project", "close-change"]
 
 [[clusters.handoffs]]
 when = "Choose what to preserve for handoff, compaction, or recovery of the current task."
 owner = "skills-routing:memory-boundary"
-instead_of = ["analyze-project"]
+instead_of = ["reconcile-session", "analyze-project"]
 
 [[clusters.handoffs]]
 when = "Inspect the repository's current agent instructions for workflow guidance."
 owner = "analyze-project"
-instead_of = ["skills-routing:memory-boundary"]
+instead_of = ["skills-routing:memory-boundary", "reconcile-session"]
 
 [[clusters.handoffs]]
-when = "Recover or merge persisted Codex session files across homes."
+when = "Recover or merge persisted Codex session files across homes, or mine multi-session history for recurring agent failures when a project tool owns it."
 owner = "none"
-instead_of = ["skills-routing:memory-boundary"]
+instead_of = ["reconcile-session", "skills-routing:memory-boundary"]
 
 [[clusters]]
 id = "skill-authoring"

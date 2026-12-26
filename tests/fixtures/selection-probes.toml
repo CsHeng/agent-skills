@@ -13,6 +13,20 @@ counterexample = "Create a decision-record directory and move rationale out of t
 counterexample_primary = "organize-docs"
 
 [[probes]]
+id = "session-wrap-up-and-oq-reconciliation"
+request = "Wrap up this long conversation: list what we actually implemented for a final check, merge agreed-but-unimplemented items into Open Questions, sync verified session-only decisions into docs, and flag any conflicts with the repo."
+primary = "reconcile-session"
+counterexample = "The CLI flag rename is verified; update the README and architecture doc with the new flag and rationale."
+counterexample_primary = "sync-truth"
+
+[[probes]]
+id = "referenced-session-drift-audit"
+request = "Audit session 70e5615c against the repository and live read-only state to see which demands are resolved, where the conversation drifted from repo contracts, and what belongs in Open Questions."
+primary = "reconcile-session"
+counterexample = "We are about to compact this active task; what context and approvals must the handoff keep?"
+counterexample_primary = "skills-routing:memory-boundary"
+
+[[probes]]
 id = "doc-ownership-explanation"
 request = "Explain which rules belong in README versus AGENTS in this repository."
 primary = "analyze-project"
