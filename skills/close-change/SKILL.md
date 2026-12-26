@@ -1,6 +1,6 @@
 ---
 name: close-change
-description: "Judge whether a verified change is ready for handoff, merge, release, or cleanup, or whether an explicitly guarded recovery action may proceed. Not for reporting an implementation run's own outcome, which implement-change owns, or for read-only branch facts, which analyze-project answers."
+description: "Judge whether a verified change is ready for handoff, merge, release, or cleanup. Not for reporting an implementation run's own outcome, which implement-change owns, or for read-only branch facts, which analyze-project answers."
 ---
 
 # Close Change

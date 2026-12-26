@@ -1,6 +1,6 @@
 # Stress-Test Mode
 
-Use this reference only when the user explicitly asks to grill, stress-test, harden, challenge, or interrogate a design or plan.
+Use this reference only when the user explicitly asks to interactively grill, stress-test, harden, challenge, or interrogate a design or plan to settle open decisions. A one-pass read-only request for findings and a verdict belongs to `review-change`.
 
 ## Challenge The Decision
 

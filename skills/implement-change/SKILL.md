@@ -35,7 +35,7 @@ During long tasks keep the objective, current result, remaining work, real block
 - Continue in the current checkout when uncommitted files are this task's own material or unrelated non-overlapping changes; keep unrelated edits out of this task's changes and any authorized commit.
 - When existing edits overlap the intended write set, inspect their content and ownership, preserve compatible work, and resolve genuine conflicts before writing; a reset, stash, or overwrite requires its owner's agreement.
 - Detect concurrency from the user's statement, host task evidence on the same checkout, or unexpected drift (including shared generated outputs and Git index or ref changes). Read and reconcile drift under existing goals and authority; for isolated host candidates, follow the host's apply and refresh path.
-- Read [Worktree Isolation](references/worktree-isolation.md) only when the task needs its own Git worktree (explicit request, repository rule, required branch state, or a conflict the current checkout cannot absorb).
+- Read [Worktree Isolation](references/worktree-isolation.md) when the task needs its own Git worktree (explicit request, repository rule, required branch state, or a conflict the current checkout cannot absorb), or read its [Clean Up And Repair](references/worktree-isolation.md#clean-up-and-repair) section for a standalone request to remove, prune, or repair an existing worktree.
 
 ## Implementation, Verification, And Completion
 

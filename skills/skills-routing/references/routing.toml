@@ -26,7 +26,7 @@ owner = "analyze-project"
 instead_of = ["implement-change", "close-change"]
 
 [[clusters.handoffs]]
-when = "Grill, stress-test, or challenge an existing design or plan at the user's explicit request."
+when = "Interactively grill, stress-test, or challenge an existing design or plan at the user's explicit request to settle open decisions (a one-pass findings-and-verdict review stays with review-change)."
 owner = "design-change:stress-test-mode"
 instead_of = ["review-change"]
 

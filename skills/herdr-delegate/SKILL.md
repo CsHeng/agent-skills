@@ -10,7 +10,7 @@ Delegate implementation to another main coding-agent session while the current s
 ## Inputs And Defaults
 
 - Target, agent, model, thinking level, plan, and permission mode follow `herdr-handoff`, including inheriting A's own combination when the user names none.
-- Review defaults on with `rounds` a positive integer, default `3`. One round is B's implementation or repair followed by A's review. The budget limits the Herdr exchange; A remains responsible for completing the task, and internal subagent turns, tests, self-repairs, waits, and clarifications are inside a round. An explicit no-review request uses one implementation return and says review was skipped.
+- Review is mandatory on every return, with `rounds` a positive integer (default and standard maximum `3`). One round is B's implementation or repair followed by A's `$review-change`. Internal subagent turns, tests, self-repairs, waits, and clarifications stay inside a round. A one-way handoff without review rounds back to A belongs to `herdr-handoff`.
 
 ## Prepare Main B
 
@@ -38,8 +38,8 @@ B judges findings against the plan and evidence; A considers any dispute in the 
 
 ## Finish
 
-Finish when the requested implementation and verification are supported and review has no unresolved supported finding. Report the implementation result, review coverage, rounds used, any takeover by A, and any remaining gap; with review disabled, say so.
+Finish when the requested implementation and verification are supported and review has no unresolved supported finding. Report the implementation result, review coverage, rounds used, and any remaining gap.
 
-At the round limit, end the exchange with B and assess the remaining work. For supported, recoverable findings within the existing scope and authority, A takes over with `$implement-change` to finish and verify, honoring any explicit instruction forbidding takeover; the existing budget carries through a replacement of B. Before A writes, settle B and its subagents and reconcile the actual changes, unresolved findings, and evidence; A then owns implementation and adjudication, verifies the changed candidate, and obtains independent review when the implementation policy requires it. A genuine blocker, missing decision, or material plan or design change stops the affected work with progress preserved and the obstacle reported; ordinary repairable defects remain implementation work after the budget.
+At the round limit, stop the exchange with B and escalate to the user for human intervention. Settle B and its subagents first, preserve the current workspace state, and report the completed changes, verification evidence, rounds used, and remaining unresolved findings or disputes so the user can decide the next step. A genuine blocker, missing decision, or material plan or design change likewise stops and escalates with progress preserved and the obstacle reported.
 
 After successful completion, use `hc kill` then `hc rm` only for terminals this invocation created and owns, and close only its owned App resources after inspecting their actual contents. Preserve a reused user terminal or pane and unrelated work; closing a pane can end its terminal and dependent children. Commit, worktree deletion, and installation follow their respective user authorization boundaries.
