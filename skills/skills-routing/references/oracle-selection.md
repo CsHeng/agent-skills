@@ -31,8 +31,9 @@ Start with the cheapest relevant example, existing check, or real scenario that 
 | Service-to-service compatibility | Contract testing | Contract oracle | Private unstable internal calls |
 | Public API or schema compatibility | Contract / schema conformance | Contract oracle | Prototype schema is intentionally unstable |
 | Large input space | Property-based testing / fuzzing | Property oracle | Invariant or generator is weak |
-| Stateful workflow or protocol | Focused transition scenarios; model-based tests when combinations warrant them | Scenario or model oracle | A separate model adds no coverage over direct examples |
-| Dependency-aware parallel execution | Targeted ordering, cancellation, conflict, or convergence scenarios | Scenario, contract, or model oracle | A green happy path would stand in for untested failure semantics |
+| Stateful workflow or protocol | Focused transition scenarios; state-machine or model-based checks when combinations warrant them | Scenario or model oracle | A separate model adds no coverage over direct examples |
+| Concurrency, ordering, or safety-critical invariants | Formal specification or model checking (such as TLA+ or SMT/solver checks) paired with property/trace checks | Formal or property oracle | The invariant is already enforced statically by types or small direct examples |
+| Dependency-aware parallel execution | Targeted ordering, cancellation, conflict, or convergence scenarios, backed by formal or state-machine models for subtle interleavings | Formal, scenario, contract, or model oracle | A green happy path would stand in for untested failure semantics |
 | Legacy refactor safety | Characterization of consumer-relevant behavior | Current-behavior evidence | It would freeze known bugs or incidental library behavior |
 | Test-suite strength | Mutation testing | Meta-oracle | Suite is slow, flaky, or low risk |
 | Distributed resilience | Targeted dependency-failure checks; live fault injection only for runtime-only claims | Scenario or runtime oracle | The claim is testable more cheaply below, or blast-radius controls are inadequate |
@@ -75,4 +76,4 @@ Establish first what requirement the assertion protects. Within authorized edits
 
 ## Output
 
-Lead with the recommended oracle strategy and its basis. Include the protected boundary, behavior status, risk, oracle owner, selected methods with purpose and level, implementation order, concrete validation evidence, and oracle edits that need the calling agent's judgment where they affect that decision. When design, planning, review, or implementation owns the response, contribute these as an overlay under `output-styles`.
+Lead with the recommended oracle strategy and its basis. Include the protected boundary, behavior status, risk, oracle owner, selected methods with purpose and level, implementation order, concrete validation evidence, and oracle edits that need the calling agent's judgment where they affect that decision. When design, planning, review, testing-strategy, or implementation owns the response, contribute these as an overlay under `output-styles`.

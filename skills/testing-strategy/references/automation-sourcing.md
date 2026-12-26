@@ -23,7 +23,7 @@ Expect a combination. No single tool observes every boundary, so choose per laye
 | Project-owned domain probes | Media frames, request counts, resource release, protocol state | Whether a user could reach the state through the UI |
 | Human or hardware acceptance | Vendor input devices, decoders, perceived quality | Repeatability |
 
-Start from the first-party testing guidance of the selected UI framework or stack, adopt what it covers, and add the next layer only for a boundary the layer below cannot observe. Read that guidance at the project's pinned version and reread it on every upgrade. Record a framework gap as a dated observation tied to a version; young frameworks change quickly, and an old gap is not a durable limit.
+Start from the first-party testing guidance of the selected UI framework or stack, adopt what it covers, and add the next layer when a required boundary lies above the layer below. Read that guidance at the project's pinned version and reread it on every upgrade. Record a framework gap as a dated observation tied to a version so upgrades re-check it as the framework evolves.
 
 ## Locator Order
 
@@ -36,7 +36,7 @@ Prefer, in order: the framework's semantic model and test identifiers, the platf
 
 Exploration and regression are different jobs. Let an agent explore with snapshots or vision to find the path, then codify the confirmed path as a deterministic script with semantic selectors and explicit waits. The codified script runs without model judgment.
 
-A dispatched action is not an outcome. Follow each action with a wait or assertion on observable state; a driver can report a tap that the target ignored. When that happens, send the same action through a raw platform input event and through the accessibility action: if those work, the fault lies in the driver backend's injection path, so try another backend before changing the product.
+Follow each dispatched action with a wait or assertion on observable state; a driver can report a tap that the target ignored. When that happens, send the same action through a raw platform input event and through the accessibility action: if those work, the fault lies in the driver backend's injection path, so try another backend before changing the product.
 
 ## What To Source And What To Own
 
@@ -48,10 +48,12 @@ Bespoke code remains right where available tools fail a concrete requirement; ke
 
 ## Candidate Evaluation
 
-Run this when selecting machinery, and rerun it on a trigger: a framework or driver major upgrade, a new target platform, recurring flakiness, or growing bespoke driver code.
+When the existing setup or the selected framework's first-party runner already proves the required boundary reliably, adopt it directly and skip a multi-tool comparison. During a read-only design, simplification, or assessment request without package-installation and repository-write authority, compare documented evidence and propose candidate evaluations while leaving the workspace unchanged.
+
+Run an empirical multi-tool comparison when selecting new machinery with unresolved capability risk, or when an observed trigger justifies the cost: recurring flakiness, a framework or driver major upgrade that breaks coverage, a new target platform, or growing bespoke driver code.
 
 1. **Candidates.** Compare the status quo, the first-party option, one or two established tools, and one agent-first tool. Pin every version. Install project-locally first and promote a tool to shared tooling only after sustained use.
-2. **Probe paths.** Choose two or three real paths that expose differences, not the happy path: a cross-app system surface, non-ASCII or input-method text, non-pointer input, a lifecycle transition. Assert with semantic identifiers and visible text.
+2. **Probe paths.** Choose two or three differentiating real paths—such as a cross-app system surface, non-ASCII or input-method text, non-pointer input, or a lifecycle transition—and assert with semantic identifiers and visible text.
 3. **Criteria, in priority order.**
    1. It proves the needed boundary on each target carrier.
    2. Its result is trustworthy: the path fails on a build with the known defect and passes on the repaired build; count actions reported as successful that had no effect.
@@ -80,14 +82,14 @@ Emulators and simulators prove the interaction layer: layout, focus movement, ke
 
 On a device that holds a person's data, run only flows that preserve it, restore every setting the run changed, and remove helper apps the tools installed. Flows that clear app state run on emulators or dedicated devices. On a desktop host that also runs the person's own install, give the test build a distinct application identity so its state lives apart; an environment override the app may ignore is not isolation, so verify where the test build writes.
 
-Host permissions and security settings a driver needs, such as accessibility access, screen capture, or UI-automation authorization, are preconditions the machine owner grants. Record each one in the project's setup documentation with what fails without it, and do not change it from a script.
+Host permissions and security settings a driver needs, such as accessibility access, screen capture, or UI-automation authorization, are preconditions the machine owner grants manually. Record each one in the project's setup documentation with what fails without it, leaving OS permission changes to the owner.
 
 Treat device preconditions, such as keeping the screen awake while a flow runs, as state changes with an owner:
 
-- State the precondition as the outcome the run needs, such as "the screen stays on while the run lasts", not as a target value. When it already holds, leave the setting untouched; otherwise add only what is missing, and never weaken or reset the owner's choice.
-- Read the original value before changing it and persist it outside the run's process, so a run killed before its exit handler can be restored by the next start or an explicit recovery command. An exit handler alone does not run on a forced kill or a host crash.
+- State the precondition as the outcome the run needs (such as "the screen stays on while the run lasts"). When it already holds, leave the setting untouched; otherwise add only what is missing while preserving the owner's existing choice.
+- Read the original value before changing it and persist it outside the run's process, so a forced kill or host crash can still be restored by the next start or an explicit recovery command.
 - Restore on exit, read the value back, and remove the record only after the read matches.
-- A current value that is neither the original nor the run's temporary value was changed by someone else; keep it and report it.
-- Never infer the original from a platform default or from a later reading. When no record establishes it, ask the device owner.
-- Hold one claim per device and setting; a second run on the same device refuses rather than recording the first run's temporary value as its original.
+- A current value that differs from both the original and the run's temporary value was changed by someone else; keep it and report it.
+- Restore only from a recorded original value; when no record establishes it, ask the device owner.
+- Hold one claim per device and setting; a second run on the same device refuses so it preserves the first run's original record.
 - Before blaming a driver for a changed setting, check whether the driver itself writes it; record the result with the driver evaluation.

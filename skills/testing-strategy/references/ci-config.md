@@ -54,7 +54,7 @@ Use this lane when source-level evidence cannot prove artifact composition, pack
 
 Run canaries, synthetic probes, SLO evaluation, and production-only invariants only with explicit deployment, observation, and recovery authority. Use least-privilege runtime credentials and bounded blast radius.
 
-Rollback after a runtime failure follows `implement-change` (Recovery). Pre-merge correctness is proved before merge.
+Rollback after a runtime failure follows `development-standards` (Replacement And Cutover) and `implement-change` (Recovery). Pre-merge correctness is proved before merge.
 
 ## Capability Placement
 
@@ -76,11 +76,10 @@ For generated output, protect the generator, deterministic artifact, compilation
 ## Deterministic Environment
 
 - pin project dependencies and generators
-- use isolated temporary data
-- for hermetic gates, build child-process environments from an empty mapping and an explicit allowlist
-- use temporary homes, caches, ports, databases, and synthetic credentials
+- reuse the project's working toolchain and warm caches for ordinary trusted repository checks while isolating mutable test state (databases, ports, queues, and temporary files)
+- for hermetic, untrusted, credential-bearing, or contamination-sensitive gates, build child-process environments from an empty mapping with an explicit allowlist, using temporary homes, caches, ports, databases, and synthetic credentials
 - opt into job credentials only for the gate that owns them
-- inherit the ambient environment only when ambient behavior is the protected boundary, then remove sensitive variables and redact failures
+- when ambient-environment behavior is the protected boundary, inherit the required variables, strip sensitive variables, and redact failure output
 - wait on readiness with a bounded probe
 - capture diagnostic logs and artifacts
 - clean up in success and failure paths
@@ -98,10 +97,10 @@ Order gates by diagnosis value and cost: deterministic static and local evidence
 
 Treat line, branch, mutation, and scenario coverage as diagnostic evidence. Set project-specific thresholds from risk and baseline, exclude generated or irrelevant code deliberately, and review threshold changes as oracle changes.
 
-Add a numeric gate when:
+Add a coverage threshold gate when:
 
 - it protects a named boundary or regression class
-- the repository has a stable baseline
+- the repository has a stable baseline (or uses a changed-code/trend gate for gradual adoption on an unstable legacy baseline, per `development-standards`)
 - the threshold has an owner and review rationale
 - failure diagnosis is actionable
 - the threshold rewards meaningful test coverage

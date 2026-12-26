@@ -11,9 +11,9 @@ Turn a selected executable oracle into the smallest concrete verification set th
 
 When supporting design, planning, simplification, implementation, or review, contribute only the testing decisions and evidence that task needs.
 
-Read `references/oracle-selection.md` in `skills-routing` when the oracle method or protected behavior still needs a decision. Under an established strategy, run the relevant existing checks directly, and add a regression test when requested, required by repository policy, or needed to catch a failure that existing checks miss. For multi-client API contract ownership and layer decomposition, use `api-contract-strategy`.
+Read `references/oracle-selection.md` in `skills-routing` when the outcome is settled and the executable oracle method still needs a decision. Under an established strategy, run the relevant existing checks directly, and add a regression test when requested, required by repository policy, or needed to catch a failure that existing checks miss. For multi-client API contract ownership and layer decomposition, use `api-contract-strategy`.
 
-Size verification by the protected boundary and its failure modes; add a numeric gate only under the conditions in the Coverage section of `references/ci-config.md`.
+Size verification by the protected boundary and its failure modes; add a coverage threshold gate under the conditions in the Coverage section of `references/ci-config.md` (non-coverage quality gates follow `development-standards`).
 
 ## Strategy Mapping
 
@@ -30,19 +30,21 @@ boundary -> oracle -> fixture/environment -> owning suite -> CI/release lane -> 
 5. Assign fast, merge, release, or runtime execution.
 6. Define what a failure means and who repairs it.
 
-Use the lowest existing boundary that can observe the failure; add a verification layer when required behavior is observable only at a boundary current checks do not exercise.
+Use the lowest existing boundary that observes the failure; add a verification layer when a required invariant needs a higher observable boundary.
+
+Prefer formal and specification-derived verification over ad-hoc example lists whenever the boundary supports it: encode invariants statically first through types, schemas, and machine-checked contracts; use property-based testing, fuzzing, differential or state-machine models, or formal specification and model checking (such as TLA+ or SMT solvers) when concurrency, ordering, authorization, state transitions, or large input spaces carry the risk; and reserve concrete example and scenario checks for specific domain rules, regression anchors, and cross-boundary user journeys.
 
 When a boundary needs UI, device, browser, or system-level automation machinery, read [Automation Sourcing And Driver Evaluation](references/automation-sourcing.md) before writing driving code: compose existing tools by layer, starting from the selected framework's own testing guidance, and own only scenarios, fixtures, and domain probes.
 
-Start acceptance from the critical consumer outcome and plausible failure modes, then choose the smallest real boundary that can prove each invariant. Keep a few risk-representative cross-boundary scenarios for behavior that isolated tests cannot see; use focused unit or integration checks for detailed logic and diagnosis. A passing scenario with expected results invented from the same implementation is a weak oracle. User-experience goals need corresponding scenarios, such as independent selection across business groups or a first-run initialization source; parser, existence, or golden checks cover other properties.
+Start acceptance from the critical consumer outcome and plausible failure modes, then choose the smallest real boundary that proves each invariant. Keep a few risk-representative cross-boundary scenarios for interactions observable across components; use focused static, property, unit, or integration checks for detailed logic and diagnosis. Derive expected results independently of the implementation under test. User-experience goals need corresponding scenarios, such as independent selection across business groups or a first-run initialization source; parser, existence, or golden checks cover other properties.
 
 ## Classification
 
 When classifying or auditing existing checks, read [Test Layering And Suite Audit](references/test-layering-and-suite-audit.md) for classification coordinates, evidence classes, the smallest-sufficient-layer rule, suite cohesion, dispositions, and the audit procedure.
 
-Choose the primary evidence class from the highest real boundary the check exercises, and treat evidence class and execution lane as separate decisions. Add higher-boundary evidence when it proves behavior unavailable below, such as real serialization, persistence, provider interaction, a multi-operation workflow, UI behavior, or deployed conditions.
+Choose the primary evidence class from the highest real boundary the check exercises, and treat evidence class and execution lane as separate decisions. Add higher-boundary evidence when the protected behavior depends on real serialization, persistence, provider interaction, a multi-operation workflow, UI behavior, or deployed conditions.
 
-For API systems, keep schema compatibility and semantic compatibility separate: structural diffing cannot prove units, retry behavior, consistency, migration semantics, or status meaning.
+For API systems, verify schema compatibility and semantic compatibility as separate properties: structural diffing proves wire shape, while dedicated contract or behavioral checks prove units, retry behavior, consistency, migration semantics, and status meaning.
 
 ## Red-Green Verification
 
