@@ -1,6 +1,6 @@
 # Oracle Selection
 
-Read this when the executable evidence needed to verify a change is unresolved. An established contract, test strategy, or narrow reproducer already answers that question; running known checks or using TDD needs no selection pass.
+Read this when the kind of executable evidence needed to verify a change is unresolved. An established contract, strategy, or narrow reproducer may already settle the method. Read `testing-strategy` to write, revise, or evaluate checks. Run known checks directly when execution alone is requested.
 
 Tests, contracts, properties, models, golden files, monitors, canaries, and synthetic probes are ways to observe the user's required outcomes and actual consumer contracts; actual requirements and consumers establish what behavior must be preserved. Select product oracles against the executable boundary (`development-standards` owns that distinction), and keep link, structure, and generator checks as evidence about their own tooling.
 
@@ -21,7 +21,7 @@ Use the questions that can change the current choice:
 
 ## Method Selector
 
-Start with the cheapest relevant example, existing check, or real scenario that can expose the required failure. The methods below are alternatives or targeted additions; a model, property generator, fault-injection system, or new framework earns its place when simpler evidence misses an important behavior and the setup and maintenance are worthwhile.
+Start from the claim: what must hold, under which conditions, who defines it, and what may vary? Choose the simplest method that can expose a violation at the relevant boundary. The methods below are alternatives or targeted additions; a model, property generator, fault-injection system, or new framework earns its place when simpler evidence misses an important behavior and the setup and maintenance are worthwhile.
 
 | Controlled behavior | Preferred method | Oracle type | Weak fit when |
 |---|---|---|---|

@@ -75,7 +75,7 @@ Let lower-boundary checks protect detailed rules and let higher-boundary checks 
 
 ## Oracle Independence
 
-An oracle should be simpler, differently owned, or independently derived from the implementation.
+Trace the expected result to a requirement or source independent of the implementation under test. Use [Test Design](test-design.md) to challenge the assertion with a legitimate variation and a violation of the required relationship.
 
 Strong sources include:
 
@@ -92,6 +92,8 @@ Weak or tautological patterns include:
 - deriving expected output with the same function or transformation being tested
 - reproducing the source algorithm in test code
 - asserting every manifest field by restating the manifest without a separately owned contract
+- checking counts or sets while losing which value belongs to each identity
+- mixing historical inputs with mutable defaults until the fixture exercises a different transition
 - rendering and validating through the same untrusted helper while checking only existence
 - snapshotting natural-language sentences, headings, keyword collections, or dependency versions copied from documentation
 - freezing source layout, diagram content, fixture hashes, or incidental library behavior without a consumer requirement
@@ -171,8 +173,8 @@ Keep the canonical contract oracle with its owner and keep consumer assumptions 
 1. Establish whether the task needs a focused assessment or a complete audit of a named scope. Inspect the commands, tests, fixtures, generators, comparison bases, and runtime probes relevant to that scope and the decisions it needs.
 2. Group checks with the same protected behavior and assessment. Examine individual tests when their recommendations, boundaries, lanes, or owners differ; a row per discovered entry point is not required.
 3. Establish the user or consumer requirement behind the asserted invariant.
-4. Trace how expected results are derived and whether the oracle is independent.
-5. Identify the real dependencies, authority, fixture lifecycle, lane, and diagnosis owner.
+4. Verify that the fixture still reaches the named condition or transition and that the expected result has an independent basis.
+5. Identify the real dependencies, authority, fixture lifecycle, lane, and diagnosis owner. Check whether a gate answers the decision at that point, such as configuration validity versus automatic promotion eligibility.
 6. Apply the smallest-sufficient-layer rule and choose one primary disposition.
 7. Record producer, consumer, shared-contract, write-set, and external dependencies separately from shared motivation.
 8. Where a required behavior remains, verify its replacement or retained coverage before removing its old oracle. An unsupported constraint can be deleted without inventing a replacement test for it.

@@ -165,6 +165,7 @@ request = "This test is flaky; find out why without changing code."
 primary = "error-patterns:debugging-tight-loop"
 counterexample = "The flaky test shares a temporary directory with another test; fix it."
 counterexample_primary = "implement-change"
+counterexample_overlays = ["testing-strategy"]
 
 [[probes]]
 id = "release-latency-regression"
@@ -200,6 +201,31 @@ request = "We cannot agree on what evidence would prove the migration is correct
 primary = "skills-routing:oracle-selection"
 counterexample = "Add a regression test for the bug I just fixed."
 counterexample_primary = "implement-change"
+counterexample_overlays = ["testing-strategy"]
+
+[[probes]]
+id = "desired-state-convergence"
+request = "Change the pool membership, apply it, and verify each live node has the address declared for its identity."
+primary = "implement-change"
+overlays = ["testing-strategy"]
+counterexample = "Run the existing pool verification command and report its result."
+counterexample_primary = "none"
+
+[[probes]]
+id = "delegated-test-update"
+request = "Your assignment is to update the upgrade fixtures and expected results so the patch case still exercises a patch after the next release."
+primary = "implement-change"
+overlays = ["testing-strategy"]
+counterexample = "Audit the upgrade suite for cases that silently stop exercising their named transition."
+counterexample_primary = "testing-strategy"
+
+[[probes]]
+id = "test-diff-review"
+request = "Review this diff changing the expected inventory and tell me if it would catch two hosts exchanging addresses."
+primary = "review-change"
+overlays = ["testing-strategy"]
+counterexample = "Review this diff for naming and readability only."
+counterexample_primary = "review-change"
 
 [[probes]]
 id = "suite-lane-placement"

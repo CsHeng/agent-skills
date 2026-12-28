@@ -25,6 +25,8 @@ Give a fresh executor the context its decisions need. Keep simple briefs short. 
 - actual authority and access, initial write regions, environment and resource constraints, caller limits and priorities, local checks and any assigned broader verification;
 - for cooperating owners, who owns which decisions, writes, and shared resources, what each can consult on demand, which changes call for action by whom, and what needs the assigner.
 
+When delegating test design, changes to checks, or verification review, name the protected behavior and the source of the expected result in the brief. Direct the worker to read `testing-strategy` or supply the relevant guidance if it is unavailable.
+
 Supply relevant excerpts or readable references for inputs the executor may lack, including decisions in the original conversation and materials outside its workspace. Share only what the recipient is allowed to see.
 
 A brief conveys existing authority. Distinguish likely files from explicit restrictions and actual grants. Adjust ownership within those limits. If necessary work exceeds a child's grant, an authorized assigner can cover it or change the assignment through the host.

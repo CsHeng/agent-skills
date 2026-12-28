@@ -127,8 +127,8 @@ instead_of = ["sops-age-guardrails"]
 
 [[clusters]]
 id = "verification-and-contracts"
-members = ["testing-strategy", "api-contract-strategy", "skills-routing:oracle-selection"]
-question = "Is what evidence would prove correctness still open, is coverage or lane placement for an established oracle in question, or is an API contract's ownership and compatibility the decision?"
+members = ["testing-strategy", "api-contract-strategy", "skills-routing:oracle-selection", "implement-change", "review-change"]
+question = "Is the task to choose an oracle, design or audit checks, edit or review them, run them unchanged, or settle API contract ownership and compatibility?"
 
 [[clusters.handoffs]]
 when = "Choose among oracle methods while what evidence would prove correctness is unresolved, even when the intended outcome is settled."
@@ -136,12 +136,22 @@ owner = "skills-routing:oracle-selection"
 instead_of = ["testing-strategy", "design-change"]
 
 [[clusters.handoffs]]
-when = "Add routine tests under an established oracle and verification strategy."
-owner = "implement-change"
-instead_of = ["testing-strategy", "skills-routing:oracle-selection"]
+when = "Design tests, fixtures, assertions, or desired-state verification, or audit a suite for coverage, correctness, and placement."
+owner = "testing-strategy"
+instead_of = ["skills-routing:oracle-selection", "api-contract-strategy"]
 
 [[clusters.handoffs]]
-when = "Run existing checks or a known test suite without changing coverage or strategy."
+when = "Implement a change to tests or expected results, including routine regression tests. Read testing-strategy for the checks within the implementation."
+owner = "implement-change"
+instead_of = ["skills-routing:oracle-selection"]
+
+[[clusters.handoffs]]
+when = "Judge a supplied diff and return a verdict. Read testing-strategy when assessing its verification logic or coverage."
+owner = "review-change"
+instead_of = ["implement-change"]
+
+[[clusters.handoffs]]
+when = "Only run existing checks or a known suite with its established expectations."
 owner = "none"
 instead_of = ["testing-strategy"]
 

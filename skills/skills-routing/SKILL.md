@@ -17,7 +17,8 @@ A workflow may read a method reference directly without reselecting its primary 
 | Which existing code, comments, tests, lint rules, or documents can disappear, or should a bespoke mechanism be replaced? | `simplify`, an explicit Skill that the user's request for that cleanup or audit selects. |
 | Which language fits new persisted code or an authorized migration? | [Language Selection](references/language-selection.md). |
 | Which ad hoc CLI or command composition fits a non-trivial task? | [Tool Selection](references/tool-selection.md); nested interpreters and mutation safety in [Ad Hoc Command Composition](references/adhoc-command-composition.md). |
-| What executable evidence would establish the required outcome? | [Oracle Selection](references/oracle-selection.md). |
+| Which kind of executable evidence would establish the required outcome? | [Oracle Selection](references/oracle-selection.md). |
+| How should I write or assess tests, revise expectations, or verify applied changes against desired state? | Read `testing-strategy` within the owning workflow. |
 | How should recalled facts, compaction, or a handoff preserve the current task? | [Memory And Recovery](references/memory-boundary.md); [Context Transfer](references/phase-boundary-decision-tree.md) when choosing whether to continue, reset, hand off, delegate, or compact context. |
 | Does an ambiguity need clarification, or how does an explicit preference apply? | `references/goal-alignment.md` in `design-change`. |
 
